@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import MaskedHeading from './components/MaskedHeading.jsx';
 import './style.css';
 
 const app = document.querySelector('#app');
@@ -20,7 +23,7 @@ app.innerHTML = `
         <div class="hero-vignette"></div>
         <div class="hero-content">
           <div class="eyebrow"><span class="status-dot"></span> INDEPENDENT GAME STUDIO</div>
-          <h1>WORLDS<br/>BEYOND THE <span>ORDINARY.</span></h1>
+          <div id="masked-heading-root" class="hero-masked-heading"></div>
           <p>We create experiences that stay with you long after the screen goes dark.</p>
           <div class="hero-actions"><a class="button button-primary" href="#games">Discover our worlds <span>↗</span></a><a class="text-link" href="#studio">The studio <span>↓</span></a></div>
         </div>
@@ -56,6 +59,30 @@ app.innerHTML = `
     <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
 `;
+
+createRoot(document.querySelector('#masked-heading-root')).render(
+  React.createElement(MaskedHeading, {
+    text: 'BEYOND THE WORLDS YOU KNOW. BEYOND THE FEELINGS YOU CAN FORGET.',
+    tag: 'h1',
+    mediaType: 'canvas',
+    src: '#hyperspeed',
+    fillScale: 1.3,
+    parallax: 34,
+    reveal: 'scale',
+    trigger: 'view',
+    spotlight: true,
+    spotlightRadius: 180,
+    outline: true,
+    outlineColor: 'rgba(210, 235, 255, 0.9)',
+    outlineWidth: 0.7,
+    align: 'left',
+    weight: 800,
+    tracking: -0.025,
+    lineHeight: 0.88,
+    textScale: 0.055,
+    className: 'hero-masked-title'
+  })
+);
 
 const menu = document.querySelector('.menu-toggle');
 menu.addEventListener('click', () => {
