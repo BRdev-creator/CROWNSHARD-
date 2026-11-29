@@ -67,7 +67,15 @@ const MaskedHeading = ({
   const wakeRef = useRef(() => {});
 
   const clipId = `mh-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const words = useMemo(() => String(text).split(/\s+/).filter(Boolean), [text]);
+  const lines = useMemo(
+    () => String(text).split(/\r?\n/).map(line => line.split(/\s+/).filter(Boolean)).filter(line => line.length),
+    [text]
+  );
+  const words = useMemo(() => lines.flat(), [lines]);
+  const lineBreaks = useMemo(
+    () => lines.flatMap((line, lineIndex) => line.map((_, wordIndex) => wordIndex === line.length - 1 && lineIndex < lines.length - 1)),
+    [lines]
+  );
   const glyphs = useMemo(() => words.flatMap((word, w) => Array.from(word).map(char => ({ char, w }))), [words]);
 
   const settingsRef = useRef({});
@@ -573,6 +581,7 @@ const MaskedHeading = ({
               className="masked-heading__baseline"
             />
           </span>
+          {lineBreaks[i] ? <br /> : null}
         ))}
       </span>
 
