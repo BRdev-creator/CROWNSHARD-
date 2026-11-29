@@ -62,7 +62,7 @@ app.innerHTML = `
 
 createRoot(document.querySelector('#masked-heading-root')).render(
   React.createElement(MaskedHeading, {
-    text: 'BEYOND THE WORLDS YOU KNOW. BEYOND THE FEELINGS YOU CAN FORGET.',
+    text: 'BEYOND THE WORLDS YOU KNOW.\nBEYOND THE FEELINGS YOU CAN FORGET.',
     tag: 'h1',
     mediaType: 'canvas',
     src: '#hyperspeed',
