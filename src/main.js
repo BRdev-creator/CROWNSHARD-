@@ -5,6 +5,7 @@ import GradientText from './components/GradientText.jsx';
 import StarBorder from './components/StarBorder.jsx';
 import MetallicPaint from './components/MetallicPaint.jsx';
 import StaggeredMenu from './components/StaggeredMenu.jsx';
+import ScrollReveal from './components/ScrollReveal.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
 import './style.css';
@@ -101,14 +102,64 @@ const chrome = {
   color: '#e5e9ef', edgeBend: 0.9, density: 2.2, distortion: 0.08,
   speed: 0.72, scale: 0.86, mouseTilt: 0.25, intro: true
 };
+const reveal = (content, className = '') => React.createElement(
+  ScrollReveal,
+  {
+    highlightColor: '',
+    mode: 'scrub',
+    splitBy: 'words',
+    effect: 'fade',
+    stagger: 0.05,
+    duration: 0.8,
+    smoothing: 0,
+    baseOpacity: 0.1,
+    baseRotation: 3,
+    baseOffset: 0,
+    enableBlur: true,
+    blurStrength: 4,
+    containerClassName: 'identity-reveal ' + className,
+    textClassName: 'identity-reveal-text'
+  },
+  content
+);
+const identityParagraphs = [
+  { text: 'SOME WORLDS ARE BUILT TO BE SEEN.', className: 'identity-copy-heading' },
+  { text: 'OTHERS, TO BE FELT.', className: 'identity-copy-heading identity-copy-heading-second' },
+  { text: 'There is something extraordinary about the worlds that exist beyond our own.', className: 'identity-copy-lead' },
+  { text: 'Worlds that breathe in silence. Stories that unfold between the lines. Moments that remain long after the screen fades to black.' },
+  { text: 'We are drawn to the things that cannot always be explained — the weight of a choice, the beauty of an unfamiliar place, the silence between two words, and the feeling of being somewhere you have never been, yet somehow remember.' },
+  { text: 'This is where CROWNSHARD begins.' },
+  { text: 'Not with the desire to simply create games, but with the pursuit of something more profound.' },
+  { text: 'We believe a world should be more than a collection of places. A story should be more than a sequence of events. And a game should be more than something you finish.' },
+  { text: 'It should be something you inhabit.' },
+  { text: 'Something that challenges you, surprises you, makes you question what you know, and leaves behind fragments of an experience you cannot quite put into words.' },
+  { text: 'We seek to create experiences where imagination finds form, where technology serves emotion, and where every detail has a reason to exist.' },
+  { text: 'We are fascinated by the unseen possibilities of interactive worlds — by stories waiting to be discovered, journeys waiting to be taken, and feelings waiting to be awakened.' },
+  { text: 'Our ambition has no single genre, no fixed horizon, and no boundaries defined by what has already been done.' },
+  { text: 'Only the endless possibility of what could be.' },
+  { text: 'We are CROWNSHARD.', className: 'identity-copy-signature' },
+  { text: 'And this is only the beginning of what lies beyond.', className: 'identity-copy-closing' }
+];
 createRoot(document.querySelector('#identity-root')).render(
-  React.createElement('div', { className: 'identity-lockup' },
-    React.createElement('div', { className: 'identity-symbol', 'aria-label': 'CROWNSHARD symbol' },
-      React.createElement('img', { className: 'identity-fallback-symbol', src: logo, alt: '' }),
-      React.createElement(MetallicPaint, { ...chrome, imageSrc: logo, style: { width: '100%', height: '100%' } })
+  React.createElement('div', { className: 'identity-layout' },
+    React.createElement('div', { className: 'identity-brand-column' },
+      React.createElement('div', { className: 'identity-lockup' },
+        React.createElement('div', { className: 'identity-symbol', 'aria-label': 'CROWNSHARD symbol' },
+          React.createElement('img', { className: 'identity-fallback-symbol', src: logo, alt: '' }),
+          React.createElement(MetallicPaint, { ...chrome, imageSrc: logo, style: { width: '100%', height: '100%' } })
+        ),
+        React.createElement('div', { className: 'identity-wordmark', 'aria-label': 'CROWNSHARD' },
+          React.createElement(MetallicPaint, { ...chrome, text: 'CROWNSHARD', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, scale: 0.72, style: { width: '100%', height: '100%' } })
+        )
+      )
     ),
-    React.createElement('div', { className: 'identity-wordmark', 'aria-label': 'CROWNSHARD' },
-      React.createElement(MetallicPaint, { ...chrome, text: 'CROWNSHARD', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, scale: 0.72, style: { width: '100%', height: '100%' } })
+    React.createElement('article', { className: 'identity-copy' },
+      ...identityParagraphs.map((paragraph, index) =>
+        React.createElement(React.Fragment, { key: index },
+          reveal(paragraph.text, paragraph.className || ''),
+          index === 1 ? React.createElement('div', { className: 'identity-copy-divider', 'aria-hidden': true }) : null
+        )
+      )
     )
   )
 );
