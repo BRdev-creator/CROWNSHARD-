@@ -153,11 +153,17 @@ createRoot(document.querySelector('#identity-root')).render(
         )
       )
     ),
-    React.createElement('article', { className: 'identity-copy' },
-      ...identityParagraphs.map((paragraph, index) =>
-        React.createElement(React.Fragment, { key: index },
-          reveal(paragraph.text, paragraph.className || ''),
-          index === 1 ? React.createElement('div', { className: 'identity-copy-divider', 'aria-hidden': true }) : null
+    React.createElement('div', { className: 'identity-copy-column' },
+      React.createElement('div', { className: 'identity-scroll-cue', 'aria-hidden': true },
+        React.createElement('span', null, 'SCROLL HERE'),
+        React.createElement('span', { className: 'identity-scroll-arrow' }, '↓')
+      ),
+      React.createElement('article', { className: 'identity-copy' },
+        ...identityParagraphs.map((paragraph, index) =>
+          React.createElement(React.Fragment, { key: index },
+            reveal(paragraph.text, paragraph.className || ''),
+            index === 1 ? React.createElement('div', { className: 'identity-copy-divider', 'aria-hidden': true }) : null
+          )
         )
       )
     )
