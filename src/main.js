@@ -11,7 +11,7 @@ app.innerHTML = `
     <header class="nav">
       <a class="brand" href="#top" aria-label="CROWNSHARD home"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a>
+        <a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a><a href="./identity.html">Identity</a>
       </nav>
       <a class="nav-cta" href="#games">Explore <span>↗</span></a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
