@@ -87,6 +87,7 @@ document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener(
 
 // Hyperspeed: a lightweight Three.js star-tunnel with a winding path.
 const canvas = document.querySelector('#hyperspeed');
+try {
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
 renderer.setSize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, false);
@@ -159,3 +160,7 @@ function animate(time) {
   renderer.render(scene, camera);
 }
 requestAnimationFrame(animate);
+} catch (error) {
+  console.warn('Hyperspeed background unavailable; showing the CSS hero background instead.', error);
+  canvas.style.display = 'none';
+}
