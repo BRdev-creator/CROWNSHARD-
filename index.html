@@ -9,10 +9,19 @@
     <style>
       html, body { margin: 0; min-height: 100%; background: #05070d; color: #eef2fa; }
       #app { min-height: 100vh; background: #05070d; }
+      .startup-fallback { min-height: 100vh; background: radial-gradient(ellipse at 50% 48%, #11172b 0%, #080c15 52%, #05070d 100%); display: grid; place-items: center; padding: 32px; box-sizing: border-box; }
+      .startup-hero { width: 100%; text-align: center; }
+      .startup-hero p { margin: 0; color: #d8b1ff; font: 800 clamp(30px, 5.2vw, 76px)/1.08 Arial, sans-serif; letter-spacing: -.03em; }
     </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main class="startup-fallback">
+        <section class="startup-hero">
+          <p>BEYOND THE WORLDS YOU KNOW.<br />BEYOND THE FEELINGS YOU CAN FORGET.</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
