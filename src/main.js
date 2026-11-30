@@ -122,15 +122,11 @@ const menuItems = [
   { label: 'Contact', ariaLabel: 'Get in touch with CROWNSHARD', link: '#contact' },
   { label: 'Identity', ariaLabel: 'View the CROWNSHARD identity', link: '#about' }
 ];
-const socialItems = [
-  { label: 'GitHub', link: 'https://github.com/BRdev-creator' }
-];
 createRoot(document.querySelector('#menu-root')).render(
   React.createElement(StaggeredMenu, {
     position: 'right',
     items: menuItems,
-    socialItems,
-    displaySocials: true,
+    displaySocials: false,
     displayItemNumbering: true,
     menuButtonColor: '#ffffff',
     openMenuButtonColor: '#ffffff',
