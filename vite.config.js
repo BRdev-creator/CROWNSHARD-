@@ -7,8 +7,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: 'index.html',
-        identity: 'identity.html'
+        main: 'index.html'
       }
     }
   }
