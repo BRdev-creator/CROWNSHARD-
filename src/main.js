@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import MaskedHeading from './components/MaskedHeading.jsx';
+import MetallicPaint from './components/MetallicPaint.jsx';
+import logo from './crownshard-mark.svg';
 import './style.css';
 
 const app = document.querySelector('#app');
@@ -23,7 +24,7 @@ app.innerHTML = `
         <div class="hero-vignette"></div>
         <div class="hero-content">
           <div class="eyebrow"><span class="status-dot"></span> INDEPENDENT GAME STUDIO</div>
-          <div id="masked-heading-root" class="hero-masked-heading"></div>
+          <div id="metallic-paint-root" class="hero-metallic-logo" aria-label="CROWNSHARD metallic logo"></div>
           <p>We create experiences that stay with you long after the screen goes dark.</p>
           <div class="hero-actions"><a class="button button-primary" href="#games">Discover our worlds <span>↗</span></a><a class="text-link" href="#studio">The studio <span>↓</span></a></div>
         </div>
@@ -60,27 +61,17 @@ app.innerHTML = `
   </div>
 `;
 
-createRoot(document.querySelector('#masked-heading-root')).render(
-  React.createElement(MaskedHeading, {
-    text: 'BEYOND THE WORLDS YOU KNOW.\nBEYOND THE FEELINGS YOU CAN FORGET.',
-    tag: 'h1',
-    mediaType: 'canvas',
-    src: '#hyperspeed',
-    fillScale: 1.3,
-    parallax: 34,
-    reveal: 'scale',
-    trigger: 'view',
-    spotlight: true,
-    spotlightRadius: 180,
-    outline: true,
-    outlineColor: 'rgba(210, 235, 255, 0.9)',
-    outlineWidth: 0.7,
-    align: 'left',
-    weight: 800,
-    tracking: -0.025,
-    lineHeight: 0.88,
-    textScale: 0.055,
-    className: 'hero-masked-title'
+createRoot(document.querySelector('#metallic-paint-root')).render(
+  React.createElement(MetallicPaint, {
+    imageSrc: logo,
+    color: '#e5edf5',
+    edgeBend: 0.9,
+    density: 2.2,
+    distortion: 0.08,
+    speed: 0.72,
+    scale: 0.86,
+    mouseTilt: 0.25,
+    style: { width: '100%', height: '100%' }
   })
 );
 
