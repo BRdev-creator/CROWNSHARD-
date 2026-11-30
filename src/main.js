@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import GradientText from './components/GradientText.jsx';
+import StarBorder from './components/StarBorder.jsx';
+import MetallicPaint from './components/MetallicPaint.jsx';
+import logo from './crownshard-mark.svg';
+import './identity.css';
 import './style.css';
 
 const app = document.querySelector('#app');
@@ -22,7 +26,7 @@ app.innerHTML = `
         <canvas id="hyperspeed" aria-hidden="true"></canvas>
         <div class="hero-vignette"></div>
         <div class="hero-content">
-          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>
+          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>\n          <div id="about-button-root" class="hero-about-button"></div>
         </div>
         <div class="hero-index"><span>01</span><i></i> THE BEGINNING</div>
         <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
