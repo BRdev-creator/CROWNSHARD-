@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap');
+
+:root {
+  color-scheme: dark;
+  background: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body, #identity-root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  height: 100%;
+  margin: 0;
+  background: #000;
+}
+.identity-page {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 7vh 0 7vh 8.5vw;
+  overflow: hidden;
+  background: #000;
+}
+.identity-lockup {
+  width: min(38vw, 510px);
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.identity-symbol {
+  width: min(100%, 390px);
+  height: 370px;
+}
+.identity-wordmark {
+  width: 100%;
+  height: 88px;
+}
+.identity-symbol > div,
+.identity-wordmark > div {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 700px) {
+  .identity-page { padding-left: 7vw; padding-right: 7vw; }
+  .identity-lockup { width: min(78vw, 430px); min-width: 0; }
+  .identity-symbol { height: min(78vw, 340px); }
+  .identity-wordmark { height: 70px; }
+}
