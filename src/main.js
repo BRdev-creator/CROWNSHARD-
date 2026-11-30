@@ -15,7 +15,7 @@ app.innerHTML = `
     <header class="nav">
       <a class="brand" href="#top" aria-label="CROWNSHARD home"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a><a href="./identity.html">Identity</a>
+        <a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a><a href="#about" id="identity-nav-link">Identity</a>
       </nav>
       <a class="nav-cta" href="#games">Explore <span>↗</span></a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
@@ -26,7 +26,8 @@ app.innerHTML = `
         <canvas id="hyperspeed" aria-hidden="true"></canvas>
         <div class="hero-vignette"></div>
         <div class="hero-content">
-          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>\n          <div id="about-button-root" class="hero-about-button"></div>
+          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>
+          <div id="about-button-root" class="hero-about-button"></div>
         </div>
         <div class="hero-index"><span>01</span><i></i> THE BEGINNING</div>
         <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
@@ -59,6 +60,10 @@ app.innerHTML = `
     </main>
     <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
+  <main class="identity-page identity-view" id="identity-view" hidden>
+    <button class="identity-home" id="identity-back" type="button">← BACK TO HOME</button>
+    <div id="identity-root" class="identity-lockup"></div>
+  </main>
 `;
 
 createRoot(document.querySelector('#gradient-text-root')).render(
@@ -76,6 +81,49 @@ createRoot(document.querySelector('#gradient-text-root')).render(
     )
   )
 );
+
+
+const openIdentity = () => {
+  document.querySelector('.site-shell').hidden = true;
+  document.querySelector('#identity-view').hidden = false;
+  history.pushState({ page: 'identity' }, '', '#about');
+};
+const showHome = () => {
+  document.querySelector('.site-shell').hidden = false;
+  document.querySelector('#identity-view').hidden = true;
+  if (location.hash === '#about') history.replaceState({ page: 'home' }, '', location.pathname);
+};
+createRoot(document.querySelector('#about-button-root')).render(
+  React.createElement(StarBorder, {
+    color: '#ffffff',
+    duration: 4,
+    thickness: 1,
+    radius: 12,
+    onClick: openIdentity
+  }, 'ABOUT US?')
+);
+const chrome = {
+  color: '#e5e9ef', edgeBend: 0.9, density: 2.2, distortion: 0.08,
+  speed: 0.72, scale: 0.86, mouseTilt: 0.25, intro: true
+};
+createRoot(document.querySelector('#identity-root')).render(
+  React.createElement(React.Fragment, null,
+    React.createElement('div', { className: 'identity-symbol', 'aria-label': 'CROWNSHARD symbol' },
+      React.createElement('img', { className: 'identity-fallback-symbol', src: logo, alt: '' }),
+      React.createElement(MetallicPaint, { ...chrome, imageSrc: logo, style: { width: '100%', height: '100%' } })
+    ),
+    React.createElement('div', { className: 'identity-wordmark', 'aria-label': 'CROWNSHARD' },
+      React.createElement('span', { className: 'identity-fallback-wordmark', 'aria-hidden': 'true' }, 'CROWNSHARD'),
+      React.createElement(MetallicPaint, { ...chrome, text: 'CROWNSHARD', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, scale: 0.72, style: { width: '100%', height: '100%' } })
+    )
+  )
+);
+document.querySelector('#identity-back').addEventListener('click', showHome);
+document.querySelector('#identity-nav-link').addEventListener('click', event => {
+  event.preventDefault();
+  openIdentity();
+});
+window.addEventListener('popstate', showHome);
 
 
 const menu = document.querySelector('.menu-toggle');
