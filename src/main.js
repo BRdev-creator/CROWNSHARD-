@@ -75,9 +75,8 @@ createRoot(document.querySelector('#gradient-text-root')).render(
     className: 'hero-gradient-text'
   },
     React.createElement(React.Fragment, null,
-      'BEYOND THE WORLDS YOU KNOW.',
-      React.createElement('br'),
-      'BEYOND THE FEELINGS YOU CAN FORGET.'
+      React.createElement('span', { className: 'hero-line' }, 'BEYOND THE WORLDS YOU KNOW.'),
+      React.createElement('span', { className: 'hero-line' }, 'BEYOND THE FEELINGS YOU CAN FORGET.')
     )
   )
 );
@@ -123,7 +122,11 @@ document.querySelector('#identity-nav-link').addEventListener('click', event => 
   event.preventDefault();
   openIdentity();
 });
-window.addEventListener('popstate', showHome);
+window.addEventListener('popstate', () => {
+  const identityOpen = location.hash === '#about';
+  document.querySelector('.site-shell').hidden = identityOpen;
+  document.querySelector('#identity-view').hidden = !identityOpen;
+});
 
 
 const menu = document.querySelector('.menu-toggle');
