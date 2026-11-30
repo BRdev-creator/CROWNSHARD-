@@ -89,7 +89,7 @@ const ScrollReveal = ({
 
   const splitText = useMemo(() => {
     if (text === null) return null;
-    return text.split(/(\\s+)/).map((word, index) =>
+    return text.split(/(\s+)/).map((word, index) =>
       word.trim() === '' ? (
         word
       ) : (
