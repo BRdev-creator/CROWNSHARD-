@@ -62,7 +62,7 @@ app.innerHTML = `
   </div>
   <main class="identity-page identity-view" id="identity-view" hidden>
     <button class="identity-home" id="identity-back" type="button">← BACK TO HOME</button>
-    <div id="identity-root" class="identity-lockup"></div>
+    <div id="identity-root"></div>
   </main>
 `;
 
@@ -107,7 +107,7 @@ const chrome = {
   speed: 0.72, scale: 0.86, mouseTilt: 0.25, intro: true
 };
 createRoot(document.querySelector('#identity-root')).render(
-  React.createElement(React.Fragment, null,
+  React.createElement('div', { className: 'identity-lockup' },
     React.createElement('div', { className: 'identity-symbol', 'aria-label': 'CROWNSHARD symbol' },
       React.createElement('img', { className: 'identity-fallback-symbol', src: logo, alt: '' }),
       React.createElement(MetallicPaint, { ...chrome, imageSrc: logo, style: { width: '100%', height: '100%' } })
