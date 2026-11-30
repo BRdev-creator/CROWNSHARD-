@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import MetallicPaint from './components/MetallicPaint.jsx';
+import GradientText from './components/GradientText.jsx';
 import logo from './crownshard-mark.svg';
 import './style.css';
 
@@ -24,6 +25,7 @@ app.innerHTML = `
         <div class="hero-vignette"></div>
         <div class="hero-content">
           <div class="eyebrow"><span class="status-dot"></span> INDEPENDENT GAME STUDIO</div>
+          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>
           <div id="metallic-paint-root" class="hero-metallic-logo" aria-label="CROWNSHARD metallic logo"></div>
           <p>We create experiences that stay with you long after the screen goes dark.</p>
           <div class="hero-actions"><a class="button button-primary" href="#games">Discover our worlds <span>↗</span></a><a class="text-link" href="#studio">The studio <span>↓</span></a></div>
@@ -60,6 +62,22 @@ app.innerHTML = `
     <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
 `;
+
+createRoot(document.querySelector('#gradient-text-root')).render(
+  React.createElement(GradientText, {
+    colors: ['#5227FF', '#FF9FFC', '#B497CF'],
+    animationSpeed: 15.5,
+    variant: 'conic',
+    glow: 0.55,
+    className: 'hero-gradient-text'
+  },
+    React.createElement(React.Fragment, null,
+      'BEYOND THE WORLDS YOU KNOW.',
+      React.createElement('br'),
+      'BEYOND THE FEELINGS YOU CAN FORGET.'
+    )
+  )
+);
 
 createRoot(document.querySelector('#metallic-paint-root')).render(
   React.createElement(MetallicPaint, {
