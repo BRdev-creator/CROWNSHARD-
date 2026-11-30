@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import GradientText from './components/GradientText.jsx';
 import StarBorder from './components/StarBorder.jsx';
 import MetallicPaint from './components/MetallicPaint.jsx';
+import StaggeredMenu from './components/StaggeredMenu.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
 import './style.css';
@@ -11,15 +12,8 @@ import './style.css';
 const app = document.querySelector('#app');
 
 app.innerHTML = `
+  <div id="menu-root"></div>
   <div class="site-shell">
-    <header class="nav">
-      <a class="brand" href="#top" aria-label="CROWNSHARD home"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#studio">Studio</a><a href="#games">Games</a><a href="#contact">Contact</a><a href="#about" id="identity-nav-link">Identity</a>
-      </nav>
-      <a class="nav-cta" href="#games">Explore <span>↗</span></a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    </header>
 
     <main id="top">
       <section class="hero">
@@ -84,11 +78,13 @@ createRoot(document.querySelector('#gradient-text-root')).render(
 
 const openIdentity = () => {
   document.querySelector('.site-shell').hidden = true;
+  document.querySelector('#menu-root').hidden = true;
   document.querySelector('#identity-view').hidden = false;
   history.pushState({ page: 'identity' }, '', '#about');
 };
 const showHome = () => {
   document.querySelector('.site-shell').hidden = false;
+  document.querySelector('#menu-root').hidden = false;
   document.querySelector('#identity-view').hidden = true;
   if (location.hash === '#about') history.replaceState({ page: 'home' }, '', location.pathname);
 };
@@ -118,27 +114,51 @@ createRoot(document.querySelector('#identity-root')).render(
   )
 );
 document.querySelector('#identity-back').addEventListener('click', showHome);
-document.querySelector('#identity-nav-link').addEventListener('click', event => {
-  event.preventDefault();
-  openIdentity();
-});
+
+const menuItems = [
+  { label: 'Home', ariaLabel: 'Go to home section', link: '#top' },
+  { label: 'Studio', ariaLabel: 'Explore the CROWNSHARD studio', link: '#studio' },
+  { label: 'Games', ariaLabel: 'Explore CROWNSHARD games', link: '#games' },
+  { label: 'Contact', ariaLabel: 'Get in touch with CROWNSHARD', link: '#contact' },
+  { label: 'Identity', ariaLabel: 'View the CROWNSHARD identity', link: '#about' }
+];
+const socialItems = [
+  { label: 'GitHub', link: 'https://github.com/BRdev-creator' }
+];
+createRoot(document.querySelector('#menu-root')).render(
+  React.createElement(StaggeredMenu, {
+    position: 'right',
+    items: menuItems,
+    socialItems,
+    displaySocials: true,
+    displayItemNumbering: true,
+    menuButtonColor: '#ffffff',
+    openMenuButtonColor: '#ffffff',
+    changeMenuColorOnOpen: true,
+    colors: ['#B497CF', '#5227FF'],
+    logoUrl: logo,
+    accentColor: '#5227FF',
+    isFixed: true,
+    onMenuOpen: () => console.log('CROWNSHARD menu opened'),
+    onMenuClose: () => console.log('CROWNSHARD menu closed')
+  })
+);
+document.addEventListener('click', event => {
+  const item = event.target.closest('.sm-panel-item');
+  if (item?.getAttribute('href') === '#about') {
+    event.preventDefault();
+    openIdentity();
+  }
+}, true);
+
 window.addEventListener('popstate', () => {
   const identityOpen = location.hash === '#about';
   document.querySelector('.site-shell').hidden = identityOpen;
+  document.querySelector('#menu-root').hidden = identityOpen;
   document.querySelector('#identity-view').hidden = !identityOpen;
 });
 
 
-const menu = document.querySelector('.menu-toggle');
-menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') === 'true';
-  menu.setAttribute('aria-expanded', String(!open));
-  document.querySelector('.nav-links').classList.toggle('is-open', !open);
-});
-document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
-  document.querySelector('.nav-links').classList.remove('is-open');
-  menu.setAttribute('aria-expanded', 'false');
-}));
 
 // Hyperspeed: a lightweight Three.js star-tunnel with a winding path.
 const canvas = document.querySelector('#hyperspeed');
