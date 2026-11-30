@@ -17,8 +17,10 @@ const chrome = {
 
 createRoot(document.querySelector('#identity-root')).render(
   React.createElement('main', { className: 'identity-page' },
+    React.createElement('a', { className: 'identity-home', href: './', 'aria-label': 'Back to CROWNSHARD homepage' }, '← BACK TO HOME'),
     React.createElement('div', { className: 'identity-lockup' },
       React.createElement('div', { className: 'identity-symbol', 'aria-label': 'CROWNSHARD symbol' },
+        React.createElement('img', { className: 'identity-fallback-symbol', src: logo, alt: '' }),
         React.createElement(MetallicPaint, {
           ...chrome,
           imageSrc: logo,
@@ -26,6 +28,7 @@ createRoot(document.querySelector('#identity-root')).render(
         })
       ),
       React.createElement('div', { className: 'identity-wordmark', 'aria-label': 'CROWNSHARD' },
+        React.createElement('span', { className: 'identity-fallback-wordmark', 'aria-hidden': 'true' }, 'CROWNSHARD'),
         React.createElement(MetallicPaint, {
           ...chrome,
           text: 'CROWNSHARD',
