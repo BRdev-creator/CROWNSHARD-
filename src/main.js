@@ -65,7 +65,7 @@ createRoot(document.querySelector('#gradient-text-root')).render(
     colors: ['#5227FF', '#FF9FFC', '#B497CF'],
     animationSpeed: 15.5,
     variant: 'conic',
-    glow: 0.55,
+    glow: 0,
     className: 'hero-gradient-text'
   },
     React.createElement(React.Fragment, null,
