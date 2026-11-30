@@ -1,9 +1,7 @@
 import * as THREE from 'three';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import MetallicPaint from './components/MetallicPaint.jsx';
 import GradientText from './components/GradientText.jsx';
-import logo from './crownshard-mark.svg';
 import './style.css';
 
 const app = document.querySelector('#app');
@@ -24,11 +22,7 @@ app.innerHTML = `
         <canvas id="hyperspeed" aria-hidden="true"></canvas>
         <div class="hero-vignette"></div>
         <div class="hero-content">
-          <div class="eyebrow"><span class="status-dot"></span> INDEPENDENT GAME STUDIO</div>
           <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>
-          <div id="metallic-paint-root" class="hero-metallic-logo" aria-label="CROWNSHARD metallic logo"></div>
-          <p>We create experiences that stay with you long after the screen goes dark.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#games">Discover our worlds <span>↗</span></a><a class="text-link" href="#studio">The studio <span>↓</span></a></div>
         </div>
         <div class="hero-index"><span>01</span><i></i> THE BEGINNING</div>
         <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
@@ -79,19 +73,6 @@ createRoot(document.querySelector('#gradient-text-root')).render(
   )
 );
 
-createRoot(document.querySelector('#metallic-paint-root')).render(
-  React.createElement(MetallicPaint, {
-    imageSrc: logo,
-    color: '#e5edf5',
-    edgeBend: 0.9,
-    density: 2.2,
-    distortion: 0.08,
-    speed: 0.72,
-    scale: 0.86,
-    mouseTilt: 0.25,
-    style: { width: '100%', height: '100%' }
-  })
-);
 
 const menu = document.querySelector('.menu-toggle');
 menu.addEventListener('click', () => {
