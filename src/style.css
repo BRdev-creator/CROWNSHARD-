@@ -12,12 +12,52 @@ footer{min-height:105px;padding:25px 7.2%;display:flex;align-items:center;justif
 
 
 
-.hero-content { flex-direction: column; gap: 30px; }
-.hero-about-button { position: relative; z-index: 3; display: flex; justify-content: center; }
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vh, 38px);
+}
+.hero-slogan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.hero-slogan .gradient-text {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  flex: 0 0 auto;
+}
+.hero-slogan .gradient-text__inner {
+  display: block;
+  width: 100%;
+}
+.hero-slogan .gradient-text__content {
+  display: block;
+  width: 100%;
+  white-space: normal;
+}
+.hero-slogan .hero-line {
+  display: block;
+  width: 100%;
+}
+.hero-about-button {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+}
 .identity-view[hidden], .site-shell[hidden] { display: none !important; }
 .identity-view { min-height: 100svh; }
 .identity-view .identity-home { border: 0; background: transparent; cursor: pointer; }
 .identity-view .identity-lockup { margin-top: 2vh; }
 @media (max-width: 760px) {
   .hero-content { gap: 24px; }
+  .hero-slogan { font-size: clamp(30px, 8vw, 52px); }
 }
