@@ -108,7 +108,6 @@ createRoot(document.querySelector('#identity-root')).render(
       React.createElement(MetallicPaint, { ...chrome, imageSrc: logo, style: { width: '100%', height: '100%' } })
     ),
     React.createElement('div', { className: 'identity-wordmark', 'aria-label': 'CROWNSHARD' },
-      React.createElement('span', { className: 'identity-fallback-wordmark', 'aria-hidden': 'true' }, 'CROWNSHARD'),
       React.createElement(MetallicPaint, { ...chrome, text: 'CROWNSHARD', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, scale: 0.72, style: { width: '100%', height: '100%' } })
     )
   )
