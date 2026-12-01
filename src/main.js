@@ -86,12 +86,21 @@ const showHome = () => {
 };
 createRoot(document.querySelector('#about-button-root')).render(
   React.createElement(StarBorder, {
-    color: '#ffffff',
-    duration: 4,
-    thickness: 1,
+    color: '#ffcf8a',
+    trailColor: '#ff4d2e',
+    duration: 3.5,
+    direction: 'clockwise',
+    stars: 1,
+    trailLength: 0.55,
+    thickness: 1.5,
     radius: 12,
+    glow: 0.9,
+    hover: 'lap',
+    sparkle: false,
+    clickPulse: true,
+    theme: 'dark',
     onClick: openIdentity
-  }, 'ABOUT US?')
+  }, 'Get started')
 );
 const chrome = {
   color: '#e5e9ef', edgeBend: 0.9, density: 2.2, distortion: 0.08,
