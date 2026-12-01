@@ -241,7 +241,10 @@ createRoot(document.querySelector('#cardswap-root')).render(
     autoplay: true,
     pauseOnHover: true,
     draggable: true,
-    theme: 'dark'
+    theme: 'dark',
+    onCardClick: index => {
+      if (index === 0) window.location.assign(`${base}/lumen-drift.html`);
+    }
   })
 );
 
