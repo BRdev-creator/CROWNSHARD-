@@ -39,13 +39,6 @@ app.innerHTML = `
       </section>
 
       <section class="games section" id="games">
-        <div class="section-kicker">02 / IN DEVELOPMENT</div>
-        <div class="games-heading"><h2>OUR <span>WORLDS.</span></h2><span class="muted">THE FIRST CHAPTER</span></div>
-        <a class="game-feature" href="#contact" aria-label="Lost Hearts, coming soon">
-          <div class="game-orbit orbit-one"></div><div class="game-orbit orbit-two"></div>
-          <div class="game-feature-content"><span class="game-label"><i></i> CROWNSHARD ORIGINAL</span><h3>LOST<br/><em>HEARTS.</em></h3><span class="coming-soon">A WORLD TAKING SHAPE <b>↗</b></span></div>
-          <div class="game-number">CS / 001</div>
-        </a>
       </section>
 
       <section class="contact section" id="contact">
