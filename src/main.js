@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import GradientText from './components/GradientText.jsx';
@@ -6,6 +5,7 @@ import StarBorder from './components/StarBorder.jsx';
 import MetallicPaint from './components/MetallicPaint.jsx';
 import StaggeredMenu from './components/StaggeredMenu.jsx';
 import ScrollReveal from './components/ScrollReveal.jsx';
+import Hyperspeed from './components/Hyperspeed.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
 import './style.css';
@@ -18,7 +18,7 @@ app.innerHTML = `
 
     <main id="top">
       <section class="hero">
-        <canvas id="hyperspeed" aria-hidden="true"></canvas>
+        <div id="hyperspeed-root" aria-hidden="true"></div>
         <div class="hero-vignette"></div>
         <div class="hero-content">
           <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>
@@ -212,82 +212,30 @@ window.addEventListener('popstate', () => {
 
 
 
-// Hyperspeed: a lightweight Three.js star-tunnel with a winding path.
-const canvas = document.querySelector('#hyperspeed');
-try {
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-renderer.setSize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, false);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 180);
-camera.position.set(0, 0, 8);
-const group = new THREE.Group();
-scene.add(group);
-
-const colors = [0x32d8ff, 0x586bff, 0xa35cff, 0xe4f8ff];
-const count = 1900;
-const positions = new Float32Array(count * 3);
-const colorArray = new Float32Array(count * 3);
-const speeds = new Float32Array(count);
-for (let i = 0; i < count; i++) {
-  const z = -Math.random() * 125;
-  const t = Math.random() * Math.PI * 2;
-  const radius = 2.5 + Math.random() * 12;
-  positions[i * 3] = Math.cos(t) * radius;
-  positions[i * 3 + 1] = Math.sin(t) * radius * 0.72;
-  positions[i * 3 + 2] = z;
-  const c = new THREE.Color(colors[Math.floor(Math.random() * colors.length)]);
-  colorArray.set([c.r, c.g, c.b], i * 3);
-  speeds[i] = 0.35 + Math.random() * 1.15;
-}
-const geometry = new THREE.BufferGeometry();
-geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-geometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
-const material = new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
-const stars = new THREE.Points(geometry, material);
-group.add(stars);
-
-const streakGeometry = new THREE.BufferGeometry();
-const streakPositions = new Float32Array(260 * 6);
-for (let i = 0; i < 260; i++) {
-  const t = Math.random() * Math.PI * 2;
-  const r = 4 + Math.random() * 9;
-  const x = Math.cos(t) * r, y = Math.sin(t) * r * 0.72, z = -Math.random() * 125;
-  streakPositions.set([x,y,z,x*1.015,y*1.015,z+1.5+Math.random()*3], i*6);
-}
-streakGeometry.setAttribute('position', new THREE.BufferAttribute(streakPositions, 3));
-const streaks = new THREE.LineSegments(streakGeometry, new THREE.LineBasicMaterial({ color: 0x62cfff, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending }));
-group.add(streaks);
-
-let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
-window.addEventListener('pointermove', e => {
-  targetX = (e.clientX / innerWidth - 0.5) * 0.32;
-  targetY = (e.clientY / innerHeight - 0.5) * 0.2;
-}, { passive: true });
-function resize() {
-  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-}
-window.addEventListener('resize', resize);
-let previous = 0;
-function animate(time) {
-  requestAnimationFrame(animate);
-  const delta = Math.min((time - previous) / 1000 || 0.016, 0.04); previous = time;
-  const p = geometry.attributes.position.array;
-  for (let i = 0; i < count; i++) {
-    const k = i * 3;
-    p[k + 2] += speeds[i] * delta * 15;
-    if (p[k + 2] > 8) p[k + 2] = -125;
-  }
-  geometry.attributes.position.needsUpdate = true;
-  pointerX += (targetX - pointerX) * 0.025; pointerY += (targetY - pointerY) * 0.025;
-  group.rotation.z = Math.sin(time * 0.00012) * 0.035 + pointerX * 0.18;
-  group.rotation.x = pointerY * 0.16;
-  camera.position.x = pointerX; camera.position.y = -pointerY;
-  renderer.render(scene, camera);
-}
-requestAnimationFrame(animate);
-} catch (error) {
-  console.warn('Hyperspeed background unavailable; showing the CSS hero background instead.', error);
-  canvas.style.display = 'none';
-}
+// Hyperspeed: ReactBits highway animation
+createRoot(document.querySelector('#hyperspeed-root')).render(
+  React.createElement(Hyperspeed, {
+    curve: 'winding',
+    curvature: 1,
+    speed: 0.95,
+    boost: 4,
+    fov: 93,
+    boostFov: 130,
+    lanes: 3,
+    roadWidth: 10,
+    medianWidth: 2,
+    density: 40,
+    trailLength: 0.8,
+    lightSize: 0.95,
+    poles: 20,
+    dust: 220,
+    glow: 0.75,
+    reflections: 0.5,
+    roadOpacity: 0.25,
+    steer: 0.35,
+    tailColors: ['#ff2d55', '#ff5a36', '#e8174a'],
+    headColors: ['#eef4ff', '#9cc8ff', '#ffffff'],
+    poleColors: ['#ffb547'],
+    interactive: true
+  })
+);
