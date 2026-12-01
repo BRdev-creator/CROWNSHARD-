@@ -192,5 +192,22 @@ footer{min-height:105px;padding:25px 7.2%;display:flex;align-items:center;justif
 
 /* DSEG display typeface — scoped exclusively to the homepage Studio section */
 .studio, .studio * {
-  font-family: 'DSEG7-Classic', monospace !important;
+  font-family: 'DSEG14-Classic', monospace !important;
+  font-weight: 400 !important;
+  font-style: normal;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  letter-spacing: 0.035em;
+}
+.studio h2 {
+  letter-spacing: 0.015em;
+  line-height: 1.02;
+}
+.studio-copy p {
+  line-height: 2.25;
+}
+.studio .section-kicker,
+.studio .studio-meta,
+.studio .underlined-link {
+  letter-spacing: 0.12em;
 }
