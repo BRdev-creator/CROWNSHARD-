@@ -102,14 +102,19 @@ Card.displayName = 'Card';
 const ItemCard = ({ item }) => (
   <Card>
     <div className="card-swap-item">
-      {item.title && (
+      {!item.comingSoon && item.title && (
         <div className="card-swap-head">
-          {item.title && <span className="card-swap-title">{item.title}</span>}
+          <span className="card-swap-title">{item.title}</span>
         </div>
       )}
       {item.image && (
-        <div className="card-swap-media">
+        <div className={`card-swap-media${item.comingSoon ? ' card-swap-media--cs' : ''}`}>
           <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
+          {item.comingSoon && (
+            <div className="card-swap-coming-soon">
+              <span>COMING SOON</span>
+            </div>
+          )}
         </div>
       )}
     </div>

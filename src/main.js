@@ -211,9 +211,9 @@ window.addEventListener('popstate', () => {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const gameCards = [
   { title: 'Lumen Drift', image: `${base}/games/lumen-drift.png`, alt: 'Lumen Drift — a sci-fi space shooter by CROWNSHARD' },
-  { title: 'Coming Soon', image: 'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=900&q=80&auto=format&fit=crop', alt: 'Next CROWNSHARD game' },
-  { title: 'Coming Soon', image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=900&q=80&auto=format&fit=crop', alt: 'Next CROWNSHARD game' },
-  { title: 'Coming Soon', image: 'https://images.unsplash.com/photo-1511300636408-a63a89df3482?w=900&q=80&auto=format&fit=crop', alt: 'Next CROWNSHARD game' },
+  { comingSoon: true, image: 'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=900&q=80&auto=format&fit=crop', alt: 'Next CROWNSHARD game' },
+  { comingSoon: true, image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=900&q=80&auto=format&fit=crop', alt: 'Next CROWNSHARD game' },
+  { comingSoon: true, image: 'https://images.unsplash.com/photo-1511300636408-a63a89df3482?w=900&q=80&auto=format&fit=crop', alt: 'Next CROWNSHARD game' },
 ];
 createRoot(document.querySelector('#cardswap-root')).render(
   React.createElement(CardSwap, {
