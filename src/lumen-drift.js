@@ -12,7 +12,7 @@ app.innerHTML = `
     </header>
 
     <main>
-      <section class="ld-hero" aria-labelledby="ld-title">
+      <section class="ld-hero" id="top" aria-labelledby="ld-title">
         <div class="ld-hero-art" aria-hidden="true"><img src="${art}" alt="" fetchpriority="high" /></div>
         <div class="ld-hero-shade"></div>
         <div class="ld-hero-copy">
@@ -27,7 +27,7 @@ app.innerHTML = `
       <section class="ld-intro ld-section" id="the-game">
         <div class="ld-section-top"><span>01 / THE GAME</span><span>AN EXPERIENCE BY CROWNSHARD</span></div>
         <div class="ld-intro-grid">
-          <div class="ld-intro-heading reveal"><p class="ld-overline">BEYOND THE LIMITS.</p><h2>EVERY RUN<br/>LEAVES A <em>MARK.</em></h2></div>
+          <div class="ld-intro-heading reveal"><p class="ld-overline">THE WORLD OF LUMEN DRIFT</p><h2>BEYOND THE<br/><em>LIMITS.</em></h2></div>
           <div class="ld-intro-copy reveal">
             <p class="ld-copy-lead">A world built around speed, precision, and persistence.</p>
             <p>Every run is a test of how far you can push beyond the limits. Keep moving. Keep adapting. Keep going.</p>
@@ -49,7 +49,7 @@ app.innerHTML = `
           <div class="ld-experience-title reveal"><p class="ld-overline">A TEST OF LIMITS</p><h2>EXPERIENCE<br/>THE <em>DRIFT.</em></h2></div>
           <div class="ld-experience-art reveal"><img src="${art}" alt="Lumen Drift spacecraft and title artwork" loading="lazy"/><span class="ld-art-index">LD / 001</span></div>
         </div>
-        <p class="ld-experience-note reveal">No finish line to settle for. No reason to stop at what you already know. Just one more run — and the chance to go further.</p>
+        <p class="ld-experience-note reveal">A run is a chance to test your precision, persistence, and the limits you set for yourself.</p>
       </section>
 
       <section class="ld-challenge ld-section">
