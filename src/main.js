@@ -55,7 +55,7 @@ app.innerHTML = `
         <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><a class="button button-primary" href="mailto:hello@crownshard.studio">Get in touch <span>↗</span></a></div>
       </section>
     </main>
-    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a><div class="brdev-credit"><span>WEBSITES &amp; DATA MANAGEMENT BY</span><strong>BRdev STUDIOS</strong></div></footer>
   </div>
   <main class="identity-page identity-view" id="identity-view" hidden>
     <button class="identity-home" id="identity-back" type="button">← BACK TO HOME</button>
