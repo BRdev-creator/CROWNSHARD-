@@ -6,6 +6,7 @@ import MetallicPaint from './components/MetallicPaint.jsx';
 import StaggeredMenu from './components/StaggeredMenu.jsx';
 import ScrollReveal from './components/ScrollReveal.jsx';
 import Hyperspeed from './components/Hyperspeed.jsx';
+import CardSwap from './components/CardSwap.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
 import './style.css';
@@ -39,6 +40,7 @@ app.innerHTML = `
       </section>
 
       <section class="games section" id="games">
+        <div id="cardswap-root"></div>
       </section>
 
       <section class="contact section" id="contact">
@@ -204,6 +206,27 @@ window.addEventListener('popstate', () => {
 });
 
 
+
+// CardSwap: ReactBits physics-based card stack
+createRoot(document.querySelector('#cardswap-root')).render(
+  React.createElement(CardSwap, {
+    cardDistance: 60,
+    verticalDistance: 70,
+    depth: 90,
+    skewAmount: 6,
+    visibleCards: 4,
+    delay: 4000,
+    speed: 1,
+    bounce: 0.35,
+    parallax: 0.5,
+    hoverSpread: 0.12,
+    dim: 0.5,
+    autoplay: true,
+    pauseOnHover: true,
+    draggable: true,
+    theme: 'dark'
+  })
+);
 
 // Hyperspeed: ReactBits highway animation
 createRoot(document.querySelector('#hyperspeed-root')).render(
