@@ -7,6 +7,7 @@ import StaggeredMenu from './components/StaggeredMenu.jsx';
 import ScrollReveal from './components/ScrollReveal.jsx';
 import Hyperspeed from './components/Hyperspeed.jsx';
 import CardSwap from './components/CardSwap.jsx';
+import Topography from './components/Topography.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
 import './style.css';
@@ -30,6 +31,7 @@ app.innerHTML = `
       </section>
 
       <section class="studio section" id="studio">
+        <div id="studio-topography-root" class="studio-topography-layer" aria-hidden="true"></div>
         <div class="section-kicker">01 / THE STUDIO</div>
         <div class="studio-grid">
           <h2>SMALL TEAM.<br/><span>LIMITLESS</span><br/>IMAGINATION.</h2>
@@ -220,6 +222,40 @@ window.addEventListener('popstate', () => {
 });
 
 
+
+// Topography: subtle animated background, restricted to the Studio section
+createRoot(document.querySelector('#studio-topography-root')).render(
+  React.createElement(Topography, {
+    color: '#2f2f31',
+    lineCount: 22,
+    lineWidth: 1.2,
+    elevation: 1,
+    foreground: 0.2,
+    tilt: 17,
+    speed: 0.23,
+    direction: 'forward',
+    glow: 0.6,
+    depthOfField: 0.33,
+    fog: 0.18,
+    hoverEffect: 'lift',
+    clickEffect: 'pulse',
+    majorLines: true,
+    scale: 1,
+    detail: 0.32,
+    morph: 0.2,
+    brightness: 1,
+    markers: 'none',
+    glitch: 0,
+    opacity: 1,
+    mouseInteraction: true,
+    mouseRadius: 1,
+    mouseStrength: 0.75,
+    trail: 0.3,
+    parallax: 0.39,
+    intro: true,
+    lightMode: false
+  })
+);
 
 // CardSwap: ReactBits physics-based card stack
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
