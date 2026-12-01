@@ -1,6 +1,6 @@
 import './lumen-drift.css';
 
-const base = import.meta.env.BASE_URL.replace(/\\/$/, '');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const art = `${base}/games/lumen-drift.png`;
 const app = document.querySelector('#lumen-app');
 
