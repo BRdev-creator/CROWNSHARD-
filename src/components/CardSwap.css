@@ -160,6 +160,10 @@
   filter: brightness(0.35) saturate(0.5);
 }
 
+.card-swap-media--blank {
+  background: linear-gradient(135deg, #0d0b14 0%, #160d22 50%, #0a0810 100%);
+}
+
 .card-swap-coming-soon {
   position: absolute;
   inset: 0;

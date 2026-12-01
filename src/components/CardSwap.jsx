@@ -107,7 +107,13 @@ const ItemCard = ({ item }) => (
           <span className="card-swap-title">{item.title}</span>
         </div>
       )}
-      {item.image && (
+      {item.comingSoon && !item.image ? (
+        <div className="card-swap-media card-swap-media--blank">
+          <div className="card-swap-coming-soon">
+            <span>COMING SOON</span>
+          </div>
+        </div>
+      ) : item.image ? (
         <div className={`card-swap-media${item.comingSoon ? ' card-swap-media--cs' : ''}`}>
           <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
           {item.comingSoon && (
@@ -116,7 +122,7 @@ const ItemCard = ({ item }) => (
             </div>
           )}
         </div>
-      )}
+      ) : null}
     </div>
   </Card>
 );
