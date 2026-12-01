@@ -32,11 +32,16 @@ app.innerHTML = `
       <section class="studio section" id="studio">
         <div class="section-kicker">01 / THE STUDIO</div>
         <div class="studio-grid">
-          <h2>SMALL TEAM.<br/><span>BOUNDLESS</span> AMBITION.</h2>
-          <div class="studio-copy"><p class="lead">We are CROWNSHARD.</p><p>An independent game studio driven by curiosity, craft, and a love for unforgettable experiences. We believe every world should have a soul — and every story should leave a mark.</p><a class="underlined-link" href="#contact">Get to know us <span>↗</span></a></div>
+          <h2>SMALL TEAM.<br/><span>LIMITLESS</span><br/>IMAGINATION.</h2>
+          <div class="studio-copy">
+            <p class="lead">We are CROWNSHARD.</p>
+            <p>An independent game studio driven by imagination, curiosity, and craft. We create interactive worlds, shape stories, and explore what games can make people feel.</p>
+            <p class="studio-afterthought">Because the best experiences don't end when the screen goes dark. They stay with you.</p>
+            <a class="underlined-link" href="#games">Explore our world <span>↗</span></a>
+          </div>
         </div>
         <div class="studio-rule"></div>
-        <div class="studio-meta"><span>INDEPENDENT BY NATURE</span><span>BUILT WITH INTENTION</span><span>ALWAYS IN PROGRESS</span></div>
+        <div class="studio-meta"><span>INDEPENDENT IN SPIRIT</span><span>DRIVEN BY IMAGINATION</span><span>BUILT FOR TOMORROW</span></div>
       </section>
 
       <section class="games section" id="games">
