@@ -30,7 +30,7 @@ const wrap = (value, total) => ((value % total) + total) % total;
 const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const rgba = (rgb, alpha) =>
-  \`rgba(\${Math.round(rgb[0])}, \${Math.round(rgb[1])}, \${Math.round(rgb[2])}, \${clamp(alpha, 0, 1).toFixed(3)})\`;
+  `rgba(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])}, ${clamp(alpha, 0, 1).toFixed(3)})`;
 
 let colorContext = null;
 
@@ -406,7 +406,7 @@ const StarBorder = ({
       last = now;
       state.time += dt;
 
-      const key = \`\${s.color}|\${s.trailColor}\`;
+      const key = `${s.color}|${s.trailColor}`;
       if (key !== colors.key) {
         colors.key = key;
         colors.head = toRgb(s.color);
@@ -557,10 +557,10 @@ const StarBorder = ({
   return (
     <Component
       ref={rootRef}
-      className={\`star-border\${className ? \` \${className}\` : ''}\`}
+      className={`star-border${className ? ` ${className}` : ''}`}
       style={{
-        '--star-border-radius': \`\${settings.radius}px\`,
-        '--star-border-thickness': \`\${settings.thickness}px\`,
+        '--star-border-radius': `${settings.radius}px`,
+        '--star-border-thickness': `${settings.thickness}px`,
         '--star-border-surface': backgroundColor ?? palette.surface,
         '--star-border-text': textColor ?? palette.text,
         '--star-border-track': borderColor ?? palette.track,
