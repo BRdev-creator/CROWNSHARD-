@@ -1,3 +1,4 @@
+@import url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css');
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root{font-family:Manrope, sans-serif;color:#eef2fa;background:#05070d;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#8992a5;--line:rgba(170,190,220,.14);--cyan:#55dfff}
@@ -186,4 +187,10 @@ footer{min-height:105px;padding:25px 7.2%;display:flex;align-items:center;justif
   .studio-copy {
     max-width: 540px;
   }
+}
+
+
+/* DSEG display typeface — scoped exclusively to the homepage Studio section */
+.studio, .studio * {
+  font-family: 'DSEG7-Classic', monospace !important;
 }
