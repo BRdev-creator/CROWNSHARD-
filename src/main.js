@@ -63,7 +63,7 @@ app.innerHTML = `
 
 createRoot(document.querySelector('#gradient-text-root')).render(
   React.createElement(GradientText, {
-    colors: ['#9b4f7a', '#5c1a4a', '#c2607e'],
+    colors: ['#a8a8b3', '#5c1a4a', '#d4d4de'],
     animationSpeed: 15.5,
     variant: 'conic',
     glow: 0,
