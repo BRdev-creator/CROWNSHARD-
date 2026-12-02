@@ -66,7 +66,7 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
 
         <section>
           <h2>02 — INFORMATION YOU CHOOSE TO SEND</h2>
-          <p>You can browse the website without creating an account or submitting a contact form. If you email us, we receive the information you choose to include, which may contain your email address, name, message, and any attachments you send. Please do not send passwords, payment details, government identification numbers, precise location information, or other sensitive personal information unless we have specifically and legitimately requested it through an appropriate channel.</p>
+          <p>You can browse the website without creating an account. If you use the feedback form, the message you enter is submitted through FormSubmit, a third-party form delivery service, and forwarded to our studio inbox. If you email us directly, we receive the information you choose to include, which may contain your email address, name, message, and attachments. Please do not send passwords, payment details, government identification numbers, precise location information, or other sensitive personal information.</p>
         </section>
 
         <section>
@@ -76,22 +76,22 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
 
         <section>
           <h2>04 — HOW WE USE INFORMATION</h2>
-          <p>We use messages you send to read and respond to enquiries, consider feedback, maintain relevant correspondence, and protect the studio and its website from misuse. Technical information processed by the hosting provider may be used for website delivery, reliability, troubleshooting and security. We do not sell personal information, and we do not use the information you email us to build advertising profiles.</p>
+          <p>We use feedback and messages to review suggestions, respond to enquiries, improve our website and games, maintain relevant correspondence, and protect the studio and its website from misuse. Feedback form submissions are processed by FormSubmit to deliver the message to our studio inbox. Technical information processed by service providers may be used for delivery, reliability, troubleshooting and security. We do not sell personal information or use feedback to build advertising profiles.</p>
         </section>
 
         <section>
           <h2>05 — COOKIES, ANALYTICS &amp; TRACKING</h2>
-          <p>Our current website does not provide user accounts, checkout or payment processing, newsletter subscriptions, or an on-site form that submits personal information. The website code is not configured by us to run advertising pixels or third-party audience analytics. We do not intentionally use cookies or browser storage to create advertising profiles. However, GitHub Pages, your browser, or a third-party resource may use or process technical identifiers that are necessary for delivery, security or operation. You can manage cookies through your browser settings; blocking them may affect some third-party services.</p>
+          <p>Our current website does not provide user accounts, checkout or payment processing, or newsletter subscriptions. It does include a feedback form that sends the message you submit to our studio inbox through FormSubmit. The website code is not configured by us to run advertising pixels or third-party audience analytics. We do not intentionally use cookies or browser storage to create advertising profiles. Hosting, form-delivery providers, your browser, or other third-party resources may process technical identifiers needed for delivery, security or operation. You can manage cookies through your browser settings; blocking them may affect some third-party services.</p>
         </section>
 
         <section>
           <h2>06 — THIRD-PARTY SERVICES &amp; EXTERNAL LINKS</h2>
-          <p>This policy page loads typefaces from Google Fonts. When your browser requests those font files, Google may receive technical request information such as your IP address and browser details. The website is also delivered through GitHub Pages. If you follow a link to another service, open your email application, or interact with a third-party platform, that provider handles information under its own privacy terms. We do not control the privacy practices, security, or content of external services. Please review their policies before sharing information with them.</p>
+          <p>This policy page loads typefaces from Google Fonts. When your browser requests those font files, Google may receive technical request information such as your IP address and browser details. The website is hosted through GitHub Pages. Feedback form submissions are handled by FormSubmit, which processes the submitted message and forwards it to our inbox; FormSubmit states that submissions are retained for 30 days. If you follow an external link or use your email application, that provider handles information under its own privacy terms. We do not control third-party privacy practices, security, or content. Please review their policies before sharing information.</p>
         </section>
 
         <section>
           <h2>07 — WHEN INFORMATION MAY BE SHARED</h2>
-          <p>We do not sell, rent, or trade your personal information. Information may be handled by service providers involved in hosting or delivering the website, by the email provider you use to contact us, or by a competent authority when disclosure is required by law or is reasonably necessary to protect rights, safety, and the security of the website. We limit any information we choose to disclose to what is reasonably necessary for the relevant purpose.</p>
+          <p>We do not sell, rent, or trade your personal information. Information may be handled by service providers involved in hosting and delivering the website, including FormSubmit for feedback form delivery, by the email provider used for our studio inbox, or by a competent authority when disclosure is required by law or reasonably necessary to protect rights, safety, and website security. We limit any information we choose to disclose to what is reasonably necessary for the relevant purpose.</p>
         </section>
 
         <section>
@@ -101,7 +101,7 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
 
         <section>
           <h2>09 — HOW LONG INFORMATION IS KEPT</h2>
-          <p>We keep email correspondence only for as long as reasonably needed to respond, maintain useful studio records, resolve a matter, or meet applicable legal obligations. Hosting and security logs are managed according to the hosting provider’s own retention practices. We do not set or control those provider-side retention periods.</p>
+          <p>We keep feedback and email correspondence only for as long as reasonably needed to review or respond, maintain useful studio records, resolve a matter, or meet applicable legal obligations. FormSubmit states that it retains form submissions for 30 days. Hosting and security logs are managed according to the relevant providers’ own retention practices; we do not set or control those provider-side retention periods.</p>
         </section>
 
         <section>
@@ -116,12 +116,12 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
 
         <section>
           <h2>12 — CHILDREN &amp; YOUNG VISITORS</h2>
-          <p>The website is a studio information site and is not designed to ask visitors for personal information. We do not knowingly seek to collect personal information from children through this website. If you are a parent or guardian and believe a child has sent us personal information, contact us so we can review the matter and take appropriate steps where required.</p>
+          <p>The website is a studio information site. The feedback form asks only for a message and does not require a name or email address. Visitors should not include sensitive personal information in feedback. We do not knowingly seek to collect personal information from children through this website. If you are a parent or guardian and believe a child has sent us personal information, contact us so we can review the matter and take appropriate steps where required.</p>
         </section>
 
         <section>
           <h2>13 — CHANGES TO THIS POLICY</h2>
-          <p>As CROWNSHARD and this website evolve, our data practices may change. We will update this page when a change makes it necessary and revise the effective date above. The version published here is the version that applies to visits from its effective date. If we introduce features such as accounts, payments, newsletters, analytics or interactive forms, this policy will be reviewed and updated to explain the relevant data handling.</p>
+          <p>As CROWNSHARD and this website evolve, our data practices may change. We will update this page when a change makes it necessary and revise the effective date above. The version published here is the version that applies to visits from its effective date. If we introduce or materially change features such as accounts, payments, newsletters, analytics or other interactive forms, this policy will be reviewed and updated to explain the relevant data handling.</p>
         </section>
 
         <section>
