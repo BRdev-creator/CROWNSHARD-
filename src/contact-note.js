@@ -35,7 +35,7 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
           <span id="feedback-count">0 / 8000</span>
           <button type="submit">SEND FEEDBACK <span>↗</span></button>
         </div>
-        <p class="feedback-note">Your email app will open with your feedback ready to send. Nothing is submitted or stored on this website.</p>
+        <p class="feedback-note" id="feedback-status" role="status" aria-live="polite">Your feedback will be sent directly to the CROWNSHARD inbox.</p>
       </form>
       <a class="note-back" href="${base}/"><span>←</span> BACK TO CROWNSHARD</a>
     </section>
@@ -164,12 +164,50 @@ if (feedbackForm) {
   messageField.addEventListener('input', () => {
     count.textContent = `${messageField.value.length} / 8000`;
   });
-  feedbackForm.addEventListener('submit', (event) => {
+  const status = document.querySelector('#feedback-status');
+  const submitButton = feedbackForm.querySelector('button[type="submit"]');
+  feedbackForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const message = messageField.value.trim();
-    if (!message) return;
-    const subject = encodeURIComponent('CROWNSHARD Website Feedback');
-    const body = encodeURIComponent(message);
-    window.location.href = `mailto:brdevteam25@gmail.com?subject=${subject}&body=${body}`;
+    if (!message) {
+      status.textContent = 'Please write your feedback before sending.';
+      messageField.focus();
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'SENDING...';
+    status.textContent = 'Sending your feedback securely...';
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/brdevteam25@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: 'CROWNSHARD Website Feedback',
+          _template: 'table',
+          _honey: '',
+          _url: window.location.href,
+          message
+        })
+      });
+      const result = await response.json();
+
+      if (result.success === 'true' || result.success === true) {
+        status.textContent = 'Thank you. Your feedback has been sent to CROWNSHARD.';
+        messageField.value = '';
+        count.textContent = '0 / 8000';
+      } else {
+        throw new Error(result.message || 'The feedback service could not accept your message.');
+      }
+    } catch (error) {
+      status.textContent = 'We could not send your feedback right now. Please try again in a moment.';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'SEND FEEDBACK <span>↗</span>';
+    }
   });
 }
