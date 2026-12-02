@@ -47,46 +47,7 @@ app.innerHTML = `
 
       <section class="contact section" id="contact">
         <div class="section-kicker">03 / MAKE CONTACT</div>
-        <div class="contact-inner">
-          <h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2>
-          <div class="contact-form-wrap" id="contact-form-wrap">
-            <form class="typedox-form" id="contact-form" action="https://formspree.io/f/REPLACE_WITH_YOUR_ID" method="POST" novalidate>
-              <div class="typedox-field">
-                <label class="typedox-label" for="cf-name">YOUR NAME</label>
-                <div class="typedox-input-wrap">
-                  <input class="typedox-input" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Who are you?" required />
-                  <span class="typedox-cursor" aria-hidden="true"></span>
-                </div>
-              </div>
-              <div class="typedox-field">
-                <label class="typedox-label" for="cf-email">YOUR EMAIL</label>
-                <div class="typedox-input-wrap">
-                  <input class="typedox-input" id="cf-email" name="email" type="email" autocomplete="email" placeholder="So we can reply" required />
-                  <span class="typedox-cursor" aria-hidden="true"></span>
-                </div>
-              </div>
-              <div class="typedox-field typedox-field--message">
-                <label class="typedox-label" for="cf-message">YOUR MESSAGE</label>
-                <div class="typedox-input-wrap">
-                  <textarea class="typedox-input typedox-textarea" id="cf-message" name="message" rows="4" placeholder="Tell us everything..." required></textarea>
-                  <span class="typedox-cursor" aria-hidden="true"></span>
-                </div>
-              </div>
-              <input type="hidden" name="_subject" value="New message from CROWNSHARD site" />
-              <div class="typedox-footer">
-                <span class="typedox-hint" id="typedox-hint">PRESS SEND WHEN READY</span>
-                <button class="typedox-send" type="submit">
-                  SEND <span class="typedox-arrow">↗</span>
-                </button>
-              </div>
-            </form>
-            <div class="typedox-success" id="contact-success" hidden>
-              <span class="typedox-success-icon">✓</span>
-              <p class="typedox-success-title">MESSAGE RECEIVED.</p>
-              <p class="typedox-success-sub">We'll get back to you soon.</p>
-            </div>
-          </div>
-        </div>
+        <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><a class="button button-primary" href="mailto:brdevteam25@gmail.com">Get in touch <span>↗</span></a></div>
       </section>
     </main>
     <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
@@ -325,40 +286,3 @@ createRoot(document.querySelector('#hyperspeed-root')).render(
   })
 );
 
-// ── Contact form (Formspree → brdevteam25@gmail.com) ──────────
-const contactForm = document.getElementById('contact-form');
-const contactSuccess = document.getElementById('contact-success');
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = contactForm.querySelector('.typedox-send');
-    const hint = document.getElementById('typedox-hint');
-    btn.disabled = true;
-    btn.textContent = 'SENDING...';
-    if (hint) hint.textContent = 'TRANSMITTING YOUR MESSAGE';
-    try {
-      const res = await fetch(contactForm.action, {
-        method: 'POST',
-        body: new FormData(contactForm),
-        headers: { Accept: 'application/json' }
-      });
-      if (res.ok) {
-        contactForm.hidden = true;
-        contactSuccess.hidden = false;
-      } else {
-        throw new Error('server error');
-      }
-    } catch {
-      btn.disabled = false;
-      btn.innerHTML = 'SEND <span class="typedox-arrow">↗</span>';
-      if (hint) hint.textContent = 'SOMETHING WENT WRONG — TRY AGAIN';
-    }
-  });
-
-  // Typewriter cursor blink on focused field
-  contactForm.querySelectorAll('.typedox-input').forEach(input => {
-    const wrap = input.closest('.typedox-input-wrap');
-    input.addEventListener('focus', () => wrap?.classList.add('typedox-input-wrap--active'));
-    input.addEventListener('blur',  () => wrap?.classList.remove('typedox-input-wrap--active'));
-  });
-}
