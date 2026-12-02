@@ -8,6 +8,7 @@ import ScrollReveal from './components/ScrollReveal.jsx';
 import Hyperspeed from './components/Hyperspeed.jsx';
 import CardSwap from './components/CardSwap.jsx';
 import Topography from './components/Topography.jsx';
+import Particles from './components/Particles.jsx';
 import FolderFloat from './components/FolderFloat.jsx';
 import { SmoothCursor } from './components/SmoothCursor.jsx';
 import logo from './crownshard-mark.svg';
@@ -49,6 +50,7 @@ app.innerHTML = `
       </section>
 
       <section class="contact section" id="contact">
+        <div id="contact-particles-root" aria-hidden="true"></div>
         <div class="section-kicker">03 / MAKE CONTACT</div>
         <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><div id="folder-float-root" aria-label="Contact options"></div></div>
       </section>
@@ -273,6 +275,39 @@ const gameCards = [
   { comingSoon: true },
 ];
 const base2 = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Particles: interactive WebGL background — Make Contact section only
+createRoot(document.querySelector('#contact-particles-root')).render(
+  React.createElement(Particles, {
+    particleColors: ['#ffffff', '#dce8ff', '#a9b8d2'],
+    particleCount: 200,
+    particleSpread: 10,
+    speed: 0.1,
+    particleBaseSize: 100,
+    glow: 0.5,
+    twinkle: 0.3,
+    moveParticlesOnHover: true,
+    hoverEffect: 'parallax',
+    sizeRandomness: 1,
+    shape: 'circle',
+    depthOfField: 0,
+    connections: false,
+    connectionDistance: 110,
+    particleHoverFactor: 1,
+    hoverRadius: 140,
+    drift: 'none',
+    driftSpeed: 1,
+    alphaParticles: false,
+    disableRotation: false,
+    cameraDistance: 20,
+    variation: 0,
+    opacity: 0.78,
+    clickBurst: true,
+    intro: true,
+    lightMode: false,
+    style: { width: '100%', height: '100%' }
+  })
+);
 
 createRoot(document.querySelector('#folder-float-root')).render(
   React.createElement(FolderFloat, {
