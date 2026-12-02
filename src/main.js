@@ -280,6 +280,10 @@ createRoot(document.querySelector('#folder-float-root')).render(
     physics: true,
     drift: 0.5,
     onSelect: (value) => {
+      if (value === 'Email us') {
+        window.location.href = 'mailto:brdevteam25@gmail.com';
+        return;
+      }
       const note = encodeURIComponent(value);
       window.location.href = `${base2}/contact-note.html?note=${note}`;
     },
