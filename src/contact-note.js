@@ -23,26 +23,90 @@ document.querySelector('#contact-note-app').innerHTML = isPrivacy ? `
       </a>
       <span class="note-index">CROWNSHARD / YOUR PRIVACY</span>
     </header>
+
     <section class="note-content privacy-content">
       <p class="note-kicker">TRANSPARENCY. TRUST. RESPECT.</p>
       <h1>PRIVACY<br/>POLICY<span class="privacy-period">.</span></h1>
       <div class="note-rule"></div>
-      <p class="privacy-updated">LAST UPDATED: 02 DECEMBER 2026</p>
-      <p class="privacy-intro">Your privacy matters. This page explains, in plain language, what to expect when you visit the CROWNSHARD website or contact our studio.</p>
+      <p class="privacy-updated">EFFECTIVE DATE: 02 DECEMBER 2026</p>
+      <p class="privacy-intro">We believe trust should be built into every experience. This policy explains what information may be handled when you visit the CROWNSHARD website, what we use it for, and the choices available to you. It is written to reflect how this website currently works — not features we may introduce in the future.</p>
 
       <div class="privacy-sections">
-        <section><h2>01 — INFORMATION YOU PROVIDE</h2><p>You can browse this website without submitting personal information. If you choose to contact us by email or send feedback, we will receive the information you include, such as your email address, name (if provided), and the contents of your message.</p></section>
-        <section><h2>02 — HOW WE USE IT</h2><p>Information you send us is used to read and respond to your message, consider feedback, and handle the request you contacted us about. We do not sell your personal information.</p></section>
-        <section><h2>03 — WEBSITE HOSTING &amp; THIRD PARTIES</h2><p>This website is hosted using GitHub Pages. When you visit, GitHub and the services required to deliver the website may process technical information as part of hosting, security, and operation. Their handling of information is governed by their own policies. This website may also link to external websites; we are not responsible for the privacy practices of those sites.</p></section>
-        <section><h2>04 — COOKIES &amp; TRACKING</h2><p>We do not intentionally use this website to ask you for personal information through tracking forms. The hosting provider or embedded third-party services, if any, may use their own technical mechanisms. Check the relevant provider's privacy information for details.</p></section>
-        <section><h2>05 — DATA RETENTION &amp; SECURITY</h2><p>If you email us, your message may remain in our inbox for as long as reasonably needed to respond, keep relevant correspondence, or meet applicable obligations. No method of online transmission or storage can be guaranteed to be completely secure.</p></section>
-        <section><h2>06 — YOUR CHOICES</h2><p>You can choose what information to include when contacting us. If you want to ask about a message or request that we correct or delete information you sent, contact us using the email address below. We will consider and respond to requests where applicable law requires or permits.</p></section>
-        <section><h2>07 — CHILDREN'S PRIVACY</h2><p>Our website is not designed to request personal information from children. Please do not send sensitive personal information through the website or by email.</p></section>
-        <section><h2>08 — POLICY UPDATES</h2><p>We may update this policy when our website or practices change. The latest version will be published on this page with its updated date.</p></section>
-        <section><h2>09 — CONTACT</h2><p>Questions about this policy or your information? Email <a href="mailto:brdevteam25@gmail.com">brdevteam25@gmail.com</a>.</p></section>
+        <section>
+          <h2>01 — WHO WE ARE &amp; WHAT THIS COVERS</h2>
+          <p>CROWNSHARD is an independent game studio. In this policy, “CROWNSHARD”, “we”, “us” and “our” refer to the team operating this website. This policy applies to the CROWNSHARD website and messages you choose to send to our published contact address. It does not automatically apply to games, platforms, services or websites operated by other organisations; those services may have their own privacy notices.</p>
+        </section>
+
+        <section>
+          <h2>02 — INFORMATION YOU CHOOSE TO SEND</h2>
+          <p>You can browse the website without creating an account or submitting a contact form. If you email us, we receive the information you choose to include, which may contain your email address, name, message, and any attachments you send. Please do not send passwords, payment details, government identification numbers, precise location information, or other sensitive personal information unless we have specifically and legitimately requested it through an appropriate channel.</p>
+        </section>
+
+        <section>
+          <h2>03 — INFORMATION GENERATED WHEN YOU VISIT</h2>
+          <p>The website is hosted through GitHub Pages. Like most web-hosting services, the hosting provider may process technical information needed to deliver and protect the site. Depending on its systems, this can include your IP address, the page or file requested, date and time of the request, browser and device details, referring page, and security or diagnostic records. These records are handled by the hosting provider under its own terms and policies; we do not operate GitHub’s hosting infrastructure or control its internal log-retention practices.</p>
+        </section>
+
+        <section>
+          <h2>04 — HOW WE USE INFORMATION</h2>
+          <p>We use messages you send to read and respond to enquiries, consider feedback, maintain relevant correspondence, and protect the studio and its website from misuse. Technical information processed by the hosting provider may be used for website delivery, reliability, troubleshooting and security. We do not sell personal information, and we do not use the information you email us to build advertising profiles.</p>
+        </section>
+
+        <section>
+          <h2>05 — COOKIES, ANALYTICS &amp; TRACKING</h2>
+          <p>Our current website does not provide user accounts, checkout or payment processing, newsletter subscriptions, or an on-site form that submits personal information. The website code is not configured by us to run advertising pixels or third-party audience analytics. We do not intentionally use cookies or browser storage to create advertising profiles. However, GitHub Pages, your browser, or a third-party resource may use or process technical identifiers that are necessary for delivery, security or operation. You can manage cookies through your browser settings; blocking them may affect some third-party services.</p>
+        </section>
+
+        <section>
+          <h2>06 — THIRD-PARTY SERVICES &amp; EXTERNAL LINKS</h2>
+          <p>This policy page loads typefaces from Google Fonts. When your browser requests those font files, Google may receive technical request information such as your IP address and browser details. The website is also delivered through GitHub Pages. If you follow a link to another service, open your email application, or interact with a third-party platform, that provider handles information under its own privacy terms. We do not control the privacy practices, security, or content of external services. Please review their policies before sharing information with them.</p>
+        </section>
+
+        <section>
+          <h2>07 — WHEN INFORMATION MAY BE SHARED</h2>
+          <p>We do not sell, rent, or trade your personal information. Information may be handled by service providers involved in hosting or delivering the website, by the email provider you use to contact us, or by a competent authority when disclosure is required by law or is reasonably necessary to protect rights, safety, and the security of the website. We limit any information we choose to disclose to what is reasonably necessary for the relevant purpose.</p>
+        </section>
+
+        <section>
+          <h2>08 — INTERNATIONAL PROCESSING</h2>
+          <p>Our hosting, font and email providers may process information on systems located outside the country where you live. Where this happens, the relevant provider’s terms and safeguards may apply. Internet communications can cross borders even when you and the website are in the same country.</p>
+        </section>
+
+        <section>
+          <h2>09 — HOW LONG INFORMATION IS KEPT</h2>
+          <p>We keep email correspondence only for as long as reasonably needed to respond, maintain useful studio records, resolve a matter, or meet applicable legal obligations. Hosting and security logs are managed according to the hosting provider’s own retention practices. We do not set or control those provider-side retention periods.</p>
+        </section>
+
+        <section>
+          <h2>10 — SECURITY</h2>
+          <p>We take reasonable care when handling messages sent directly to the studio. However, no website, email service, internet connection or storage system can be guaranteed to be completely secure. Please use your judgement about what you share online and avoid sending confidential or highly sensitive information by ordinary email.</p>
+        </section>
+
+        <section>
+          <h2>11 — YOUR PRIVACY CHOICES</h2>
+          <p>Depending on the law that applies to you, you may have rights to request access to, correction of, or deletion of personal information you have provided, or to raise an objection or withdraw consent where processing is based on consent. You can also choose not to send us personal information. To make a request, email us from the address below and describe what you would like us to review. We may need to verify that the request relates to you and may retain limited information where the law permits or requires it. Requests concerning data held by GitHub, Google, or your email provider may need to be made directly to that provider.</p>
+        </section>
+
+        <section>
+          <h2>12 — CHILDREN &amp; YOUNG VISITORS</h2>
+          <p>The website is a studio information site and is not designed to ask visitors for personal information. We do not knowingly seek to collect personal information from children through this website. If you are a parent or guardian and believe a child has sent us personal information, contact us so we can review the matter and take appropriate steps where required.</p>
+        </section>
+
+        <section>
+          <h2>13 — CHANGES TO THIS POLICY</h2>
+          <p>As CROWNSHARD and this website evolve, our data practices may change. We will update this page when a change makes it necessary and revise the effective date above. The version published here is the version that applies to visits from its effective date. If we introduce features such as accounts, payments, newsletters, analytics or interactive forms, this policy will be reviewed and updated to explain the relevant data handling.</p>
+        </section>
+
+        <section>
+          <h2>14 — CONTACT &amp; PRIVACY REQUESTS</h2>
+          <p>For questions, concerns, or requests relating to this policy, contact CROWNSHARD at <a href="mailto:brdevteam25@gmail.com">brdevteam25@gmail.com</a>. Please use the subject line “Privacy Request” so your message is easy to identify. We will review your request and respond within a reasonable period, subject to applicable law.</p>
+        </section>
       </div>
+
+      <p class="privacy-disclaimer">This notice describes the website’s current setup. It is not a promise that third-party providers never process technical data, and it is not a substitute for legal advice. We will keep the page aligned with the website as its features change.</p>
       <a class="note-back" href="${base}/"><span>←</span> BACK TO CROWNSHARD</a>
     </section>
+
     <footer class="note-footer"><span>© 2026 CROWNSHARD STUDIO</span><span>BUILT WITH INTENTION.</span></footer>
   </main>
 ` : `
