@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-:root { color-scheme: dark; background: #000; font-family: 'Manrope', sans-serif; }
+:root { color-scheme: dark; background: #000; font-family: 'DM Sans', sans-serif; }
 * { box-sizing: border-box; }
 #identity-root { position: relative; z-index: 1; width: 100%; min-width: 320px; min-height: 100%; background: transparent; }
 .identity-page {
@@ -39,7 +39,7 @@
 }
 .identity-home {
   position: absolute; top: 34px; left: 7.5vw; z-index: 3; color: #9aa3b2;
-  font: 10px 'Barlow Condensed', sans-serif; letter-spacing: .18em; transition: color .2s ease;
+  font: 600 10px 'DM Sans', sans-serif; letter-spacing: .16em; transition: color .2s ease;
 }
 .identity-home:hover { color: #fff; }
 .identity-layout {
@@ -72,12 +72,12 @@
 .identity-scroll-cue {
   display: flex; align-items: center; gap: 12px; width: fit-content;
   margin: 0 0 15px 5px; color: #8993a7;
-  font: 600 10px 'Barlow Condensed',sans-serif; letter-spacing: .28em;
+  font: 600 10px 'DM Sans',sans-serif; letter-spacing: .2em;
 }
 .identity-scroll-arrow {
   display: inline-flex; align-items: center; justify-content: center;
   width: 21px; height: 21px; border: 1px solid rgba(147,151,255,.38);
-  border-radius: 50%; color: #b6b8ff; font: 14px 'Manrope',sans-serif;
+  border-radius: 50%; color: #b6b8ff; font: 14px 'DM Sans',sans-serif;
   animation: identity-arrow-drift 1.8s ease-in-out infinite;
 }
 @keyframes identity-arrow-drift {
@@ -119,11 +119,11 @@
 }
 .identity-reveal { margin: 0 0 27px; transform-origin: 0% 50%; }
 .identity-reveal-text {
-  display: block; font-family: 'Manrope',sans-serif; font-size: clamp(15px,1.08vw,17px);
+  display: block; font-family: 'DM Sans',sans-serif; font-size: clamp(15px,1.08vw,17px);
   line-height: 1.95; font-weight: 400; letter-spacing: -.012em; color: #aeb7c6;
 }
 .identity-copy-heading .identity-reveal-text {
-  font-family: 'Barlow Condensed',sans-serif; font-size: clamp(35px,3.4vw,52px);
+  font-family: 'Space Grotesk',sans-serif; font-size: clamp(33px,3.15vw,48px);
   line-height: .98; font-weight: 800; letter-spacing: -.025em; color: #f1f3f8;
 }
 .identity-copy-heading-second { margin-top: -16px; }
