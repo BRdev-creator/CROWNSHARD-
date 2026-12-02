@@ -336,3 +336,37 @@ footer{min-height:105px;padding:25px 7.2%;display:flex;align-items:center;justif
     margin-bottom: -75px;
   }
 }
+
+
+/* Actual homepage 01 / THE STUDIO section — silver typography only. */
+#studio .section-kicker {
+  color: #b9bec8;
+}
+#studio .studio-grid h2 {
+  color: #e8edf4;
+  background: linear-gradient(180deg, #ffffff 0%, #dce2eb 28%, #929dab 52%, #f5f7fa 76%, #aeb8c6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(210,220,235,.10));
+}
+#studio .studio-grid h2 span {
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+}
+#studio .studio-copy .lead {
+  color: #e8edf4;
+}
+#studio .studio-copy p:not(.lead) {
+  color: #b7bfcb;
+}
+#studio .studio-copy .underlined-link {
+  color: #dce2eb;
+  border-bottom-color: rgba(220,226,235,.42);
+}
+#studio .studio-copy .underlined-link span {
+  color: #c5ceda;
+}
+#studio .studio-meta {
+  color: #929dab;
+}
