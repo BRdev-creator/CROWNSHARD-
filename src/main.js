@@ -69,7 +69,7 @@ createRoot(document.querySelector('#gradient-text-root')).render(
   },
     React.createElement(React.Fragment, null,
       React.createElement('span', { className: 'hero-line' }, 'BEYOND THE WORLDS YOU KNOW.'),
-      React.createElement('span', { className: 'hero-line' }, 'BEYOND THE FEELINGS YOU CAN'T FORGET.')
+      React.createElement('span', { className: 'hero-line' }, "BEYOND THE FEELINGS YOU CAN'T FORGET.")
     )
   )
 );
