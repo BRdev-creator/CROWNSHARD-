@@ -20,6 +20,7 @@
     "@vitejs/plugin-react": "^5.0.0"
   },
   "overrides": {
-    "@babel/code-frame": "7.29.7"
+    "@babel/code-frame": "7.29.7",
+    "@babel/helper-string-parser": "7.29.7"
   }
 }
