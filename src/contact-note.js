@@ -10,7 +10,7 @@ const allowedNotes = new Map([
 ]);
 const title = allowedNotes.get(rawNote) || 'CONTACT';
 const isPrivacy = rawNote === 'Privacy Policy';
-const base = import.meta.env.BASE_URL.replace(/\\/$/, '');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 document.title = `${title} — CROWNSHARD`;
 
