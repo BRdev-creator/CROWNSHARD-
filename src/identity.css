@@ -181,3 +181,46 @@
   color: #e3e8ef !important;
   -webkit-text-fill-color: #e3e8ef !important;
 }
+
+
+/* About / Identity page — prevent the fixed brand column from crossing into copy */
+.identity-layout {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  column-gap: clamp(36px, 6vw, 96px);
+}
+.identity-brand-column {
+  min-width: 0;
+  max-width: 100%;
+  z-index: 0;
+}
+.identity-lockup,
+.identity-symbol,
+.identity-wordmark {
+  min-width: 0;
+  max-width: 100%;
+}
+.identity-symbol,
+.identity-wordmark {
+  overflow: hidden;
+}
+.identity-copy-column {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  .identity-layout {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    column-gap: 28px;
+  }
+  .identity-lockup {
+    width: 100%;
+  }
+  .identity-symbol {
+    height: min(30vw, 260px);
+  }
+  .identity-wordmark {
+    height: 54px;
+  }
+}
