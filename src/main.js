@@ -237,9 +237,9 @@ const base2 = import.meta.env.BASE_URL.replace(/\/$/, '');
 createRoot(document.querySelector('#folder-float-root')).render(
   React.createElement(FolderFloat, {
     items: ['feedback', 'Email us', 'contact us', 'EXPLORE OUR WORKS'],
-    label: 'Design feedback',
+    label: 'Click here',
     sublabel: '4 notes',
-    trigger: 'hover',
+    trigger: 'click',
     closeOnSelect: true,
     physics: true,
     drift: 0.5,
