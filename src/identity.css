@@ -160,3 +160,24 @@
   .identity-copy-heading .identity-reveal-text { font-size: clamp(34px,9vw,45px); }
   .identity-reveal { margin-bottom: 22px; }
 }
+
+/* Silver typography must be painted on ScrollReveal's individual word spans. */
+.identity-copy .identity-reveal-text .scroll-reveal-piece {
+  color: #cbd2dc !important;
+  -webkit-text-fill-color: #cbd2dc !important;
+  text-shadow: 0 0 14px rgba(210,220,235,.10);
+}
+.identity-copy .identity-copy-heading .identity-reveal-text .scroll-reveal-piece {
+  color: #dce2ea !important;
+  background: linear-gradient(180deg,#ffffff 0%,#e2e7ee 24%,#929eae 49%,#f7f9fc 70%,#aeb8c5 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none;
+  filter: drop-shadow(0 0 9px rgba(205,215,230,.16));
+}
+.identity-copy .identity-copy-lead .identity-reveal-text .scroll-reveal-piece,
+.identity-copy .identity-copy-signature .identity-reveal-text .scroll-reveal-piece {
+  color: #e3e8ef !important;
+  -webkit-text-fill-color: #e3e8ef !important;
+}
