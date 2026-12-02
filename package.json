@@ -12,7 +12,8 @@
     "three": "^0.180.0",
     "gsap": "^3.13.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "matter-js": "^0.20.0"
   },
   "devDependencies": {
     "vite": "^7.1.0",
