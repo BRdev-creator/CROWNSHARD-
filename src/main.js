@@ -25,7 +25,7 @@ app.innerHTML = `
         <div id="hyperspeed-root" aria-hidden="true"></div>
         <div class="hero-vignette"></div>
         <div class="hero-content">
-          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can forget."></div>
+          <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can't forget."></div>
           <div id="about-button-root" class="hero-about-button"></div>
         </div>
         <div class="hero-index"><span>01</span><i></i> THE BEGINNING</div>
@@ -69,7 +69,7 @@ createRoot(document.querySelector('#gradient-text-root')).render(
   },
     React.createElement(React.Fragment, null,
       React.createElement('span', { className: 'hero-line' }, 'BEYOND THE WORLDS YOU KNOW.'),
-      React.createElement('span', { className: 'hero-line' }, 'BEYOND THE FEELINGS YOU CAN FORGET.')
+      React.createElement('span', { className: 'hero-line' }, 'BEYOND THE FEELINGS YOU CAN'T FORGET.')
     )
   )
 );
