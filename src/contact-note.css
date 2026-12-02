@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{font-family:Manrope,sans-serif;color:#e9e8e4;background:#07080b;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+html,body,#contact-note-app{margin:0;min-height:100%;width:100%}
+body{min-width:320px;background:#07080b}
+a{color:inherit;text-decoration:none}
+.note-page{min-height:100svh;display:flex;flex-direction:column;padding:34px 7.2% 25px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 52%,rgba(105,104,122,.12),transparent 42%),#07080b}
+.note-page:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.025),transparent 42%);opacity:.7}
+.note-header,.note-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.note-brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.2em}
+.note-brand>span:last-child>span{font-weight:400;color:#92918e}
+.note-mark{width:30px;height:30px;border:1px solid #77756f;display:grid;place-items:center;font:700 20px 'Barlow Condensed',sans-serif;transform:rotate(45deg);color:#d7d4cc}
+.note-index,.note-kicker,.note-footer,.note-back{font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#898985}
+.note-content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:9vh 0 12vh;max-width:1100px;margin:0 auto;width:100%}
+.note-kicker{color:#aaa8a1;margin:0 0 25px}
+.note-content h1{font:800 clamp(58px,11vw,150px)/.88 'Barlow Condensed',sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:0;max-width:100%;overflow-wrap:anywhere}
+.note-rule{width:min(100%,560px);height:1px;background:linear-gradient(90deg,rgba(220,216,205,.65),rgba(220,216,205,0));margin:38px 0 22px}
+.note-message{font-size:14px;line-height:1.8;color:#aaa9a4;margin:0}
+.note-back{display:inline-flex;align-items:center;gap:15px;margin-top:58px;padding-bottom:12px;border-bottom:1px solid rgba(220,216,205,.35);color:#dedbd3;transition:gap .2s,color .2s}
+.note-back:hover{gap:22px;color:#fff}
+.note-back span{font-size:15px}
+.note-footer{padding-top:20px;border-top:1px solid rgba(220,216,205,.12);font-size:8px}
+@media(max-width:650px){.note-page{padding:25px 7% 20px}.note-index{font-size:7px;letter-spacing:.1em}.note-brand{font-size:10px}.note-content{padding:8vh 0}.note-content h1{font-size:clamp(56px,14vw,100px)}.note-footer{font-size:7px;gap:16px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
