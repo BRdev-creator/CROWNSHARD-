@@ -8,7 +8,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        'lumen-drift': 'lumen-drift.html'
+        'lumen-drift': 'lumen-drift.html',
+        'contact-note': 'contact-note.html'
       }
     }
   }
