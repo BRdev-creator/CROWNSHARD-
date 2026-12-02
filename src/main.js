@@ -36,12 +36,71 @@ app.innerHTML = `
 
       <section class="studio section" id="studio">
         <div id="studio-topography-root" class="studio-topography-layer" aria-hidden="true"></div>
-        <div class="section-kicker">01 / THE STUDIO</div>
-        <div class="studio-grid">
-          <h2>SMALL TEAM.<br/><span>BOUNDLESS</span> AMBITION.</h2>
-          <div class="studio-copy"><p class="lead">We are CROWNSHARD.</p><p>An independent game studio driven by curiosity, craft, and a love for unforgettable experiences. We believe every world should have a soul — and every story should leave a mark.</p><a class="underlined-link" href="#contact">Get to know us <span>↗</span></a></div>
+        <div class="section-kicker"><span>01</span> / THE STUDIO</div>
+
+        <div class="studio-heading-row">
+          <div class="studio-heading-main">
+            <p class="studio-overline">INDEPENDENT GAME DEVELOPMENT</p>
+            <h2>WE BUILD<br/><span>WORLDS THAT</span><br/>STAY WITH YOU.</h2>
+          </div>
+          <div class="studio-intro">
+            <span class="studio-small-label">01 — OUR POINT OF VIEW</span>
+            <p class="lead">Games should be more than something you play. They should be somewhere you remember.</p>
+            <p>CROWNSHARD is an independent game studio creating original interactive experiences with a strong sense of atmosphere, purposeful gameplay, and emotional identity.</p>
+            <p>We bring ideas to life through thoughtful design, hands-on development, experimentation, and iteration — shaping each project around the experience it is meant to deliver.</p>
+            <a class="underlined-link" href="#games">EXPLORE OUR GAMES <span>↗</span></a>
+          </div>
         </div>
+
         <div class="studio-rule"></div>
+
+        <div class="studio-principles-heading">
+          <div>
+            <span class="studio-small-label">THE PRINCIPLES</span>
+            <h3>WHAT DRIVES<br/>THE WORK.</h3>
+          </div>
+          <p>Three things guide the way we think, build, and refine every experience.</p>
+        </div>
+
+        <div class="studio-principles">
+          <article class="studio-principle">
+            <span class="studio-principle-number">01 / WORLD</span>
+            <h4>MAKE IT<br/>MATTER.</h4>
+            <p>Build worlds with atmosphere, detail, and a clear identity — places that invite curiosity and reward exploration.</p>
+          </article>
+          <article class="studio-principle">
+            <span class="studio-principle-number">02 / PLAY</span>
+            <h4>MAKE IT<br/>FEEL RIGHT.</h4>
+            <p>Give every interaction a purpose. Responsive controls, readable feedback, and considered systems make play feel natural.</p>
+          </article>
+          <article class="studio-principle">
+            <span class="studio-principle-number">03 / EMOTION</span>
+            <h4>MAKE IT<br/>STAY.</h4>
+            <p>Create room for tension, wonder, discovery, and connection — moments that continue to mean something after play.</p>
+          </article>
+        </div>
+
+        <div class="studio-rule studio-rule-lower"></div>
+
+        <div class="studio-bottom-row">
+          <div class="studio-focus">
+            <span class="studio-small-label">OUR CREATIVE FOCUS</span>
+            <h3>IDEAS FIRST.<br/>EXPERIENCE ALWAYS.</h3>
+            <p>Our interests span action-adventure, narrative-led experiences, exploration, science fiction, survival, and psychological suspense. We choose the style and systems that best serve each idea — never the other way around.</p>
+            <div class="studio-tags" aria-label="Creative interests">
+              <span>WORLD-BUILDING</span><span>GAMEPLAY DESIGN</span><span>NARRATIVE</span><span>EXPLORATION</span><span>ATMOSPHERE</span>
+            </div>
+          </div>
+          <div class="studio-current">
+            <span class="studio-small-label">A PROJECT FROM CROWNSHARD</span>
+            <span class="studio-current-index">01 — CURRENT RELEASE</span>
+            <h3>LUMEN<br/><span>DRIFT.</span></h3>
+            <p>An arcade-style science-fiction game built around movement, pressure, and the pursuit of a better run — taking an idea from concept through development and into players’ hands.</p>
+            <a class="underlined-link" href="lumen-drift.html">DISCOVER LUMEN DRIFT <span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="studio-rule studio-rule-final"></div>
         <div class="studio-meta"><span>INDEPENDENT BY NATURE</span><span>BUILT WITH INTENTION</span><span>ALWAYS IN PROGRESS</span></div>
       </section>
 
