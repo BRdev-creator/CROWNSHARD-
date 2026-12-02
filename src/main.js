@@ -7,7 +7,7 @@ import StaggeredMenu from './components/StaggeredMenu.jsx';
 import ScrollReveal from './components/ScrollReveal.jsx';
 import Hyperspeed from './components/Hyperspeed.jsx';
 import CardSwap from './components/CardSwap.jsx';
-import Topography from './components/Topography.jsx';
+import { SmoothCursor } from './components/SmoothCursor.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
 import './style.css';
@@ -15,6 +15,7 @@ import './style.css';
 const app = document.querySelector('#app');
 
 app.innerHTML = `
+  <div id="cursor-root"></div>
   <div id="menu-root"></div>
   <div class="site-shell">
 
@@ -31,19 +32,13 @@ app.innerHTML = `
       </section>
 
       <section class="studio section" id="studio">
-        <div id="studio-topography-root" class="studio-topography-layer" aria-hidden="true"></div>
         <div class="section-kicker">01 / THE STUDIO</div>
         <div class="studio-grid">
-          <h2>SMALL TEAM.<br/><span>LIMITLESS</span><br/>IMAGINATION.</h2>
-          <div class="studio-copy">
-            <p class="lead">We are CROWNSHARD.</p>
-            <p>An independent game studio driven by imagination, curiosity, and craft. We create interactive worlds, shape stories, and explore what games can make people feel.</p>
-            <p class="studio-afterthought">Because the best experiences don't end when the screen goes dark. They stay with you.</p>
-            <a class="underlined-link" href="#games">Explore our world <span>↗</span></a>
-          </div>
+          <h2>SMALL TEAM.<br/><span>BOUNDLESS</span> AMBITION.</h2>
+          <div class="studio-copy"><p class="lead">We are CROWNSHARD.</p><p>An independent game studio driven by curiosity, craft, and a love for unforgettable experiences. We believe every world should have a soul — and every story should leave a mark.</p><a class="underlined-link" href="#contact">Get to know us <span>↗</span></a></div>
         </div>
         <div class="studio-rule"></div>
-        <div class="studio-meta"><span>INDEPENDENT IN SPIRIT</span><span>DRIVEN BY IMAGINATION</span><span>BUILT FOR TOMORROW</span></div>
+        <div class="studio-meta"><span>INDEPENDENT BY NATURE</span><span>BUILT WITH INTENTION</span><span>ALWAYS IN PROGRESS</span></div>
       </section>
 
       <section class="games section" id="games">
@@ -55,7 +50,7 @@ app.innerHTML = `
         <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><a class="button button-primary" href="mailto:hello@crownshard.studio">Get in touch <span>↗</span></a></div>
       </section>
     </main>
-    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a><div class="brdev-credit"><span>WEBSITES &amp; DATA MANAGEMENT BY</span><strong>BRdev STUDIOS</strong></div></footer>
+    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
   <main class="identity-page identity-view" id="identity-view" hidden>
     <button class="identity-home" id="identity-back" type="button">← BACK TO HOME</button>
@@ -107,7 +102,7 @@ createRoot(document.querySelector('#about-button-root')).render(
     clickPulse: true,
     theme: 'dark',
     onClick: openIdentity
-  }, 'ABOUT US?')
+  }, 'Get started')
 );
 const chrome = {
   color: '#e5e9ef', edgeBend: 0.9, density: 2.2, distortion: 0.08,
@@ -223,38 +218,9 @@ window.addEventListener('popstate', () => {
 
 
 
-// Topography: subtle animated background, restricted to the Studio section
-createRoot(document.querySelector('#studio-topography-root')).render(
-  React.createElement(Topography, {
-    color: '#2f2f31',
-    lineCount: 22,
-    lineWidth: 1.2,
-    elevation: 1,
-    foreground: 0.2,
-    tilt: 17,
-    speed: 0.23,
-    direction: 'forward',
-    glow: 0.6,
-    depthOfField: 0.33,
-    fog: 0.18,
-    hoverEffect: 'lift',
-    clickEffect: 'pulse',
-    majorLines: true,
-    scale: 1,
-    detail: 0.32,
-    morph: 0.2,
-    brightness: 1,
-    markers: 'none',
-    glitch: 0,
-    opacity: 1,
-    mouseInteraction: true,
-    mouseRadius: 1,
-    mouseStrength: 0.75,
-    trail: 0.3,
-    parallax: 0.39,
-    intro: true,
-    lightMode: false
-  })
+// SmoothCursor: physics-based custom cursor
+createRoot(document.querySelector('#cursor-root')).render(
+  React.createElement(SmoothCursor)
 );
 
 // CardSwap: ReactBits physics-based card stack
@@ -265,9 +231,15 @@ const gameCards = [
   { comingSoon: true },
   { comingSoon: true },
 ];
+const base2 = import.meta.env.BASE_URL.replace(/\/$/, '');
 createRoot(document.querySelector('#cardswap-root')).render(
   React.createElement(CardSwap, {
     items: gameCards,
+    onCardClick: (index) => {
+      if (gameCards[index]?.title === 'Lumen Drift') {
+        window.location.href = base2 + '/lumen-drift.html';
+      }
+    },
     cardDistance: 60,
     verticalDistance: 70,
     depth: 90,
@@ -282,10 +254,7 @@ createRoot(document.querySelector('#cardswap-root')).render(
     autoplay: true,
     pauseOnHover: true,
     draggable: true,
-    theme: 'dark',
-    onCardClick: index => {
-      if (index === 0) window.location.assign(`${base}/lumen-drift.html`);
-    }
+    theme: 'dark'
   })
 );
 

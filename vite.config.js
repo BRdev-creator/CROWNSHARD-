@@ -8,7 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        lumenDrift: 'lumen-drift.html'
+        'lumen-drift': 'lumen-drift.html'
       }
     }
   }

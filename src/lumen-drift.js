@@ -1,141 +1,238 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { SmoothCursor } from './components/SmoothCursor.jsx';
 import './lumen-drift.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const art = `${base}/games/lumen-drift.png`;
-const app = document.querySelector('#lumen-app');
 
-app.innerHTML = `
-  <div class="ld-page">
-    <header class="ld-header">
-      <a class="ld-brand" href="${base}/" aria-label="CROWNSHARD home"><span class="ld-brand-mark">C</span><span>CROWN<span>SHARD</span></span></a>
-      <a class="ld-back" href="${base}/#games"><span>←</span> ALL GAMES</a>
-    </header>
+document.querySelector('#ld-app').innerHTML = `
 
-    <main>
-      <section class="ld-hero" id="top" aria-labelledby="ld-title">
-        <div class="ld-hero-art" aria-hidden="true"><img src="${art}" alt="" fetchpriority="high" /></div>
-        <div class="ld-hero-shade"></div>
-        <div class="ld-hero-copy">
-          <p class="ld-eyebrow ld-enter ld-delay-1"><span></span> A CROWNSHARD GAME</p>
-          <h1 id="ld-title" class="ld-enter ld-delay-2">LUMEN<br/><em>DRIFT</em></h1>
-          <p class="ld-tagline ld-enter ld-delay-3">THE ROAD ENDS. THE CHALLENGE DOESN'T.</p>
-        </div>
-        <a class="ld-scroll" href="#the-game" aria-label="Scroll to discover"><span>SCROLL TO DISCOVER</span><i></i></a>
-        <span class="ld-hero-index">01 <b>/</b> 06</span>
-      </section>
+<!-- NAV -->
+<nav class="ld-nav">
+  <a class="ld-nav-back" href="${base}/">
+    <span class="ld-nav-back-arrow">←</span>
+    <span>CROWNSHARD</span>
+  </a>
+  <span class="ld-nav-title">LUMEN DRIFT</span>
+</nav>
 
-      <section class="ld-intro ld-section" id="the-game">
-        <div class="ld-section-top"><span>01 / THE GAME</span><span>AN EXPERIENCE BY CROWNSHARD</span></div>
-        <div class="ld-intro-grid">
-          <div class="ld-intro-heading reveal"><p class="ld-overline">THE WORLD OF LUMEN DRIFT</p><h2>BEYOND THE<br/><em>LIMITS.</em></h2></div>
-          <div class="ld-intro-copy reveal">
-            <p class="ld-copy-lead">A world built around speed, precision, and persistence.</p>
-            <p>Every run is a test of how far you can push beyond the limits. Keep moving. Keep adapting. Keep going.</p>
-            <div class="ld-rule"></div>
-            <div class="ld-meta-pair"><span>THE GAME</span><strong>LUMEN DRIFT</strong></div>
-            <div class="ld-meta-pair"><span>PUBLISHED BY</span><strong>CROWNSHARD</strong></div>
-            <div class="ld-meta-pair"><span>EXPERIENCE</span><strong>HIGH-SCORE CHALLENGE</strong></div>
-          </div>
-        </div>
-        <div class="ld-emblem-wrap reveal">
-          <img src="${art}" alt="Lumen Drift game artwork" loading="lazy" />
-          <span class="ld-emblem-caption">LUMEN DRIFT <i>— THE CHALLENGE CONTINUES</i></span>
-        </div>
-      </section>
-
-      <section class="ld-experience ld-section">
-        <div class="ld-section-top"><span>02 / THE EXPERIENCE</span><span>FOCUS. PRECISION. PERSISTENCE.</span></div>
-        <div class="ld-experience-layout">
-          <div class="ld-experience-title reveal"><p class="ld-overline">A TEST OF LIMITS</p><h2>EXPERIENCE<br/>THE <em>DRIFT.</em></h2></div>
-          <div class="ld-experience-art reveal"><img src="${art}" alt="Lumen Drift spacecraft and title artwork" loading="lazy"/><span class="ld-art-index">LD / 001</span></div>
-        </div>
-        <p class="ld-experience-note reveal">A run is a chance to test your precision, persistence, and the limits you set for yourself.</p>
-      </section>
-
-      <section class="ld-challenge ld-section">
-        <div class="ld-challenge-glow" aria-hidden="true"></div>
-        <div class="ld-section-top"><span>03 / THE CHALLENGE</span><span>YOUR NEXT LIMIT</span></div>
-        <div class="ld-challenge-content">
-          <p class="ld-overline reveal">HOW FAR CAN YOU GO?</p>
-          <div class="ld-million reveal" data-count="1000000">0</div>
-          <p class="ld-challenge-copy reveal">One run. Endless pressure.<br/>Push beyond what you thought was possible.</p>
-          <span class="ld-challenge-foot">THE NEXT MILESTONE IS YOURS TO CHASE</span>
-        </div>
-      </section>
-
-      <section class="ld-platforms ld-section" id="platforms">
-        <div class="ld-section-top"><span>04 / AVAILABLE PLATFORMS</span><span>CHOOSE YOUR PLATFORM</span></div>
-        <div class="ld-platform-heading reveal"><p class="ld-overline">ENTER THE DRIFT</p><h2>CHOOSE YOUR<br/><em>PLATFORM.</em></h2></div>
-        <div class="ld-platform-grid">
-          <article class="ld-platform-card reveal">
-            <div class="ld-platform-art ld-platform-pc"><div class="ld-monitor"><div class="ld-monitor-screen"><img src="${art}" alt="" loading="lazy"/></div><div class="ld-monitor-stand"></div></div><span class="ld-platform-code">01 / DESKTOP</span></div>
-            <div class="ld-platform-info"><div><span>PC — WINDOWS</span><p>Take on the challenge on Windows.</p></div><span class="ld-store-note">MICROSOFT STORE LINK PENDING</span></div>
-          </article>
-          <article class="ld-platform-card reveal">
-            <div class="ld-platform-art ld-platform-android"><div class="ld-phone"><div class="ld-phone-screen"><img src="${art}" alt="" loading="lazy"/></div><span class="ld-phone-speaker"></span></div><span class="ld-platform-code">02 / MOBILE</span></div>
-            <div class="ld-platform-info"><div><span>ANDROID</span><p>Carry the challenge with you.</p></div><span class="ld-store-note">GOOGLE PLAY LINK PENDING</span></div>
-          </article>
-        </div>
-        <p class="ld-platform-foot">Official store destinations will appear here once the listing links are confirmed.</p>
-      </section>
-
-      <section class="ld-outro">
-        <div class="ld-outro-art" aria-hidden="true"><img src="${art}" alt="" loading="lazy"/></div>
-        <div class="ld-outro-shade"></div>
-        <div class="ld-outro-content reveal"><p class="ld-overline">THE JOURNEY DOESN'T END HERE</p><h2>THE LIMIT IS<br/>ONLY THE <em>BEGINNING.</em></h2><div class="ld-outro-brand"><span class="ld-brand-mark">C</span><span>CROWNSHARD</span></div></div>
-        <span class="ld-outro-index">CROWNSHARD STUDIO / 2026</span>
-      </section>
-    </main>
-    <footer class="ld-footer"><a class="ld-brand" href="${base}/"><span class="ld-brand-mark">C</span><span>CROWN<span>SHARD</span></span></a><span>LUMEN DRIFT — AN EXPERIENCE BY CROWNSHARD</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a></footer>
+<!-- S01 HERO -->
+<section class="ld-hero" id="ld-hero">
+  <div class="ld-hero-bg">
+    <div class="ld-hero-grid"></div>
+    <div class="ld-hero-rays"></div>
+    <img class="ld-hero-ship" src="${base}/games/lumen-drift.png" alt="Lumen Drift" draggable="false" />
+    <div class="ld-hero-overlay"></div>
   </div>
+  <div class="ld-hero-content">
+    <p class="ld-eyebrow ld-reveal">CROWNSHARD PRESENTS</p>
+    <h1 class="ld-hero-title ld-reveal ld-reveal--delay-1">
+      <span class="ld-title-line">LUMEN</span>
+      <span class="ld-title-line ld-title-line--accent">DRIFT</span>
+    </h1>
+    <p class="ld-hero-tagline ld-reveal ld-reveal--delay-2">THE ROAD ENDS. THE CHALLENGE DOESN'T.</p>
+  </div>
+  <div class="ld-scroll-cue" aria-hidden="true">
+    <span class="ld-scroll-line"></span>
+    <span class="ld-scroll-label">SCROLL</span>
+  </div>
+</section>
+
+<!-- S02 THE GAME -->
+<section class="ld-section ld-about" id="ld-about">
+  <div class="ld-about-inner">
+    <div class="ld-about-text">
+      <p class="ld-kicker ld-sr">01 / THE GAME</p>
+      <h2 class="ld-section-title ld-sr ld-sr--delay-1">BEYOND THE<br/>LIMITS.</h2>
+      <p class="ld-body ld-sr ld-sr--delay-2">A world built around speed, precision, and persistence. Every run is a test of how far you can push beyond the limits. Keep moving. Keep adapting. Keep going.</p>
+    </div>
+    <div class="ld-about-visual ld-sr ld-sr--delay-1">
+      <div class="ld-about-frame">
+        <img src="${base}/games/lumen-drift.png" alt="Lumen Drift spacecraft" draggable="false" />
+        <div class="ld-about-frame-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S03 GALLERY -->
+<section class="ld-section ld-gallery" id="ld-gallery">
+  <div class="ld-gallery-header">
+    <p class="ld-kicker ld-sr">02 / GAMEPLAY</p>
+    <h2 class="ld-section-title ld-sr ld-sr--delay-1">EXPERIENCE<br/>THE DRIFT.</h2>
+  </div>
+  <div class="ld-slider-wrap ld-sr ld-sr--delay-2">
+    <div class="ld-slider" id="ld-slider">
+      <div class="ld-slide ld-slide--placeholder">
+        <div class="ld-slide-inner">
+          <span class="ld-slide-label">GAMEPLAY SCREENSHOT 01</span>
+          <p>Visual coming soon</p>
+        </div>
+      </div>
+      <div class="ld-slide ld-slide--placeholder">
+        <div class="ld-slide-inner">
+          <span class="ld-slide-label">GAMEPLAY SCREENSHOT 02</span>
+          <p>Visual coming soon</p>
+        </div>
+      </div>
+      <div class="ld-slide ld-slide--placeholder">
+        <div class="ld-slide-inner">
+          <span class="ld-slide-label">GAMEPLAY SCREENSHOT 03</span>
+          <p>Visual coming soon</p>
+        </div>
+      </div>
+    </div>
+    <div class="ld-slider-controls">
+      <button class="ld-slider-btn" id="ld-prev" aria-label="Previous">←</button>
+      <div class="ld-slider-dots" id="ld-dots"></div>
+      <button class="ld-slider-btn" id="ld-next" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- S04 THE CHALLENGE -->
+<section class="ld-section ld-challenge" id="ld-challenge">
+  <div class="ld-challenge-inner">
+    <p class="ld-kicker ld-sr">03 / THE CHALLENGE</p>
+    <h2 class="ld-section-title ld-sr ld-sr--delay-1">HOW FAR CAN<br/>YOU GO?</h2>
+    <div class="ld-milestone ld-sr ld-sr--delay-2">
+      <span class="ld-milestone-num" id="ld-counter" data-target="1000000">0</span>
+    </div>
+    <p class="ld-body ld-sr ld-sr--delay-3">One run. Endless pressure. Push beyond what you thought was possible.</p>
+  </div>
+</section>
+
+<!-- S05 PLATFORMS -->
+<section class="ld-section ld-platforms" id="ld-platforms">
+  <div class="ld-platforms-header">
+    <p class="ld-kicker ld-sr">04 / AVAILABILITY</p>
+    <h2 class="ld-section-title ld-sr ld-sr--delay-1">CHOOSE YOUR<br/>PLATFORM.</h2>
+  </div>
+  <div class="ld-platform-cards">
+    <div class="ld-platform-card ld-sr ld-sr--delay-1">
+      <div class="ld-platform-icon">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="10" width="36" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M18 34v4M30 34v4M14 38h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="10" y="14" width="28" height="16" rx="1" fill="currentColor" opacity=".12"/>
+        </svg>
+      </div>
+      <h3 class="ld-platform-name">PC — WINDOWS</h3>
+      <p class="ld-platform-sub">Microsoft Store</p>
+      <span class="ld-platform-soon">LINK COMING SOON</span>
+    </div>
+    <div class="ld-platform-card ld-sr ld-sr--delay-2">
+      <div class="ld-platform-icon">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M8 32L24 10l16 22H8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="24" cy="36" r="4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M20 36h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="ld-platform-name">ANDROID</h3>
+      <p class="ld-platform-sub">Google Play Store</p>
+      <span class="ld-platform-soon">LINK COMING SOON</span>
+    </div>
+  </div>
+</section>
+
+<!-- S06 OUTRO -->
+<section class="ld-outro" id="ld-outro">
+  <div class="ld-outro-bg">
+    <div class="ld-outro-rays"></div>
+  </div>
+  <div class="ld-outro-content ld-sr">
+    <h2 class="ld-outro-title">THE LIMIT IS ONLY<br/>THE BEGINNING.</h2>
+    <div class="ld-outro-brand">
+      <span class="ld-outro-mark">C</span>
+      <span class="ld-outro-name">CROWN<span class="ld-outro-light">SHARD</span></span>
+    </div>
+    <p class="ld-outro-copy">© 2026 CROWNSHARD STUDIO</p>
+  </div>
+</section>
+
 `;
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealItems = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.16, rootMargin: '0px 0px -5% 0px' });
-  revealItems.forEach(item => observer.observe(item));
-} else {
-  revealItems.forEach(item => item.classList.add('is-visible'));
+// ── Scroll reveal ──────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.ld-sr');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('ld-sr--visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── Hero entrance ──────────────────────────────────────────────
+const heroEls = document.querySelectorAll('.ld-reveal');
+setTimeout(() => heroEls.forEach(el => el.classList.add('ld-reveal--in')), 120);
+
+// ── Slider ────────────────────────────────────────────────────
+const slider  = document.getElementById('ld-slider');
+const dotsWrap = document.getElementById('ld-dots');
+const slides  = slider ? [...slider.querySelectorAll('.ld-slide')] : [];
+let current   = 0;
+
+if (slides.length) {
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'ld-dot' + (i === 0 ? ' ld-dot--active' : '');
+    dot.setAttribute('aria-label', `Slide ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  const goTo = (n) => {
+    slides[current].classList.remove('ld-slide--active');
+    dotsWrap.children[current].classList.remove('ld-dot--active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('ld-slide--active');
+    dotsWrap.children[current].classList.add('ld-dot--active');
+    slider.style.transform = `translateX(-${current * 100}%)`;
+  };
+
+  slides[0].classList.add('ld-slide--active');
+  document.getElementById('ld-prev')?.addEventListener('click', () => goTo(current - 1));
+  document.getElementById('ld-next')?.addEventListener('click', () => goTo(current + 1));
+
+  // Auto-advance
+  let autoSlide = setInterval(() => goTo(current + 1), 4500);
+  slider.addEventListener('pointerenter', () => clearInterval(autoSlide));
+  slider.addEventListener('pointerleave', () => { autoSlide = setInterval(() => goTo(current + 1), 4500); });
 }
 
-const counter = document.querySelector('.ld-million');
-let counted = false;
+// ── Counter ───────────────────────────────────────────────────
+const counter = document.getElementById('ld-counter');
 if (counter) {
-  const countObserver = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting || counted) return;
-    counted = true;
-    const target = Number(counter.dataset.count);
-    if (reduceMotion) {
-      counter.textContent = target.toLocaleString('en-US');
-      return;
+  const target = parseInt(counter.dataset.target, 10);
+  let started  = false;
+  const counterObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !started) {
+      started = true;
+      const duration = 2200;
+      const start    = performance.now();
+      const easeOut  = t => 1 - Math.pow(1 - t, 3);
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        counter.textContent = Math.round(easeOut(p) * target).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      counterObs.disconnect();
     }
-    const start = performance.now();
-    const duration = 1800;
-    const tick = now => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      counter.textContent = Math.round(target * eased).toLocaleString('en-US');
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    countObserver.disconnect();
-  }, { threshold: 0.45 });
-  countObserver.observe(counter);
+  }, { threshold: 0.4 });
+  counterObs.observe(counter);
 }
 
-if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-  const hero = document.querySelector('.ld-hero-art');
-  window.addEventListener('pointermove', event => {
-    const x = (event.clientX / window.innerWidth - 0.5) * 7;
-    const y = (event.clientY / window.innerHeight - 0.5) * 7;
-    hero.style.setProperty('--parallax-x', `${x}px`);
-    hero.style.setProperty('--parallax-y', `${y}px`);
+// ── SmoothCursor ──────────────────────────────────────────────
+const cursorRoot = document.createElement('div');
+document.body.appendChild(cursorRoot);
+createRoot(cursorRoot).render(React.createElement(SmoothCursor));
+
+// ── Parallax ship ─────────────────────────────────────────────
+const ship = document.querySelector('.ld-hero-ship');
+if (ship && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    ship.style.transform = `translate(-50%, calc(-50% + ${y * 0.18}px))`;
   }, { passive: true });
 }
