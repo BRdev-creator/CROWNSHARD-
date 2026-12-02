@@ -224,3 +224,64 @@
     height: 54px;
   }
 }
+
+
+/* About page — keep the brand lockup in normal document flow.
+   The previous sticky/translated brand column could visually sit over the copy. */
+.identity-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  column-gap: clamp(48px, 7vw, 112px);
+}
+.identity-brand-column {
+  position: relative;
+  top: auto;
+  transform: none;
+  min-height: 0;
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+  z-index: 0;
+}
+.identity-lockup {
+  width: min(100%, 390px);
+  margin: 7vh auto 0;
+}
+.identity-symbol {
+  width: 100%;
+  height: clamp(230px, 25vw, 340px);
+  overflow: hidden;
+}
+.identity-wordmark {
+  width: 100%;
+  height: clamp(52px, 5.8vw, 76px);
+  overflow: hidden;
+}
+.identity-copy-column {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+.identity-copy {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  .identity-layout {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    column-gap: 32px;
+  }
+  .identity-lockup {
+    width: 100%;
+    margin-top: 8vh;
+  }
+  .identity-symbol {
+    height: clamp(190px, 27vw, 260px);
+  }
+  .identity-wordmark {
+    height: 52px;
+  }
+}
