@@ -7,6 +7,7 @@ import StaggeredMenu from './components/StaggeredMenu.jsx';
 import ScrollReveal from './components/ScrollReveal.jsx';
 import Hyperspeed from './components/Hyperspeed.jsx';
 import CardSwap from './components/CardSwap.jsx';
+import FolderFloat from './components/FolderFloat.jsx';
 import { SmoothCursor } from './components/SmoothCursor.jsx';
 import logo from './crownshard-mark.svg';
 import './identity.css';
@@ -47,7 +48,7 @@ app.innerHTML = `
 
       <section class="contact section" id="contact">
         <div class="section-kicker">03 / MAKE CONTACT</div>
-        <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><a class="button button-primary" href="mailto:brdevteam25@gmail.com">Get in touch <span>↗</span></a></div>
+        <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><div id="folder-float-root" aria-label="Contact options"></div></div>
       </section>
     </main>
     <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
@@ -232,6 +233,37 @@ const gameCards = [
   { comingSoon: true },
 ];
 const base2 = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+createRoot(document.querySelector('#folder-float-root')).render(
+  React.createElement(FolderFloat, {
+    items: ['feedback', 'Email us', 'contact us', 'EXPLORE OUR WORKS'],
+    label: 'Design feedback',
+    sublabel: '4 notes',
+    trigger: 'hover',
+    closeOnSelect: true,
+    physics: true,
+    drift: 0.5,
+    onSelect: (value, index) => console.log(value, index),
+    folderColor: '#3f3f46',
+    frontColor: '#52525b',
+    paperColor: '#f5f5f5',
+    itemColor: '#f5f5f5',
+    itemTextColor: '#18181b',
+    labelColor: '#f5f5f5',
+    width: 200,
+    height: 148,
+    radius: 14,
+    spread: 180,
+    lift: 26,
+    tilt: 8,
+    flapAngle: 34,
+    restAngle: 16,
+    openDuration: 520,
+    stagger: 45,
+    bounce: 0.3
+  })
+);
+
 createRoot(document.querySelector('#cardswap-root')).render(
   React.createElement(CardSwap, {
     items: gameCards,
