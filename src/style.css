@@ -688,3 +688,49 @@ footer{min-height:105px;padding:25px 7.2%;display:flex;align-items:center;justif
     font-size: 8px;
   }
 }
+
+
+/* Games section title — foreground typography only; background remains unchanged. */
+#studio .studio-bottom-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+#games .games-title-wrap {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 clamp(34px, 5vw, 64px);
+}
+#games .games-title-index,
+#games .games-title-wrap > p {
+  display: block;
+  color: #929baa;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .18em;
+}
+#games .games-title {
+  margin: 17px 0 13px;
+  color: #e5e8ed;
+  font: 800 clamp(58px, 7.8vw, 108px)/.9 'Manrope', sans-serif;
+  letter-spacing: -.07em;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe3e9 38%, #929ba8 72%, #e9edf2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(220,228,238,.09));
+}
+#games .games-title span {
+  -webkit-text-fill-color: #aeb7c4;
+}
+#games .games-title-wrap > p {
+  margin: 0;
+  color: #aab3c0;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+@media (max-width: 760px) {
+  #games .games-title {
+    font-size: clamp(52px, 13vw, 78px);
+  }
+  #games .games-title-wrap {
+    margin-bottom: 32px;
+  }
+}
