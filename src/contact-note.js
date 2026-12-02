@@ -14,7 +14,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 document.title = `${title} — CROWNSHARD`;
 
-document.querySelector('#contact-note-app').innerHTML = isPrivacy ? `
+document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ? `
+  <main class="note-page feedback-page">
+    <header class="note-header">
+      <a class="note-brand" href="${base}/" aria-label="CROWNSHARD home">
+        <span class="note-mark">C</span>
+        <span>CROWN<span>SHARD</span></span>
+      </a>
+      <span class="note-index">CROWNSHARD / YOUR VOICE</span>
+    </header>
+    <section class="note-content feedback-content">
+      <p class="note-kicker">WE’RE LISTENING</p>
+      <h1>YOUR<br/>FEEDBACK<span class="feedback-period">.</span></h1>
+      <div class="note-rule"></div>
+      <p class="feedback-intro">Every perspective helps us move forward. Tell us what you think about CROWNSHARD, our games, or your experience with this website.</p>
+      <form class="feedback-form" id="feedback-form">
+        <label for="feedback-message">YOUR MESSAGE</label>
+        <textarea id="feedback-message" name="message" maxlength="3000" placeholder="Write your thoughts here..." required></textarea>
+        <div class="feedback-form-bottom">
+          <span id="feedback-count">0 / 3000</span>
+          <button type="submit">SEND FEEDBACK <span>↗</span></button>
+        </div>
+        <p class="feedback-note">Your email app will open with your feedback ready to send. Nothing is submitted or stored on this website.</p>
+      </form>
+      <a class="note-back" href="${base}/"><span>←</span> BACK TO CROWNSHARD</a>
+    </section>
+    <footer class="note-footer"><span>© 2026 CROWNSHARD STUDIO</span><span>BUILT WITH INTENTION.</span></footer>
+  </main>
+` : isPrivacy ? `
   <main class="note-page privacy-page">
     <header class="note-header">
       <a class="note-brand" href="${base}/" aria-label="CROWNSHARD home">
@@ -128,3 +155,21 @@ document.querySelector('#contact-note-app').innerHTML = isPrivacy ? `
     <footer class="note-footer"><span>© 2026 CROWNSHARD STUDIO</span><span>BUILT WITH INTENTION.</span></footer>
   </main>
 `;
+
+
+const feedbackForm = document.querySelector('#feedback-form');
+if (feedbackForm) {
+  const messageField = document.querySelector('#feedback-message');
+  const count = document.querySelector('#feedback-count');
+  messageField.addEventListener('input', () => {
+    count.textContent = `${messageField.value.length} / 3000`;
+  });
+  feedbackForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const message = messageField.value.trim();
+    if (!message) return;
+    const subject = encodeURIComponent('CROWNSHARD Website Feedback');
+    const body = encodeURIComponent(message);
+    window.location.href = `mailto:brdevteam25@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
