@@ -279,7 +279,10 @@ createRoot(document.querySelector('#folder-float-root')).render(
     closeOnSelect: true,
     physics: true,
     drift: 0.5,
-    onSelect: (value, index) => console.log(value, index),
+    onSelect: (value) => {
+      const note = encodeURIComponent(value);
+      window.location.href = `${base2}/contact-note.html?note=${note}`;
+    },
     folderColor: '#3f3f46',
     frontColor: '#52525b',
     paperColor: '#f5f5f5',
