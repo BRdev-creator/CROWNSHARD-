@@ -91,13 +91,7 @@ app.innerHTML = `
               <span>WORLD-BUILDING</span><span>GAMEPLAY DESIGN</span><span>NARRATIVE</span><span>EXPLORATION</span><span>ATMOSPHERE</span>
             </div>
           </div>
-          <div class="studio-current">
-            <span class="studio-small-label">A PROJECT FROM CROWNSHARD</span>
-            <span class="studio-current-index">01 — CURRENT RELEASE</span>
-            <h3>LUMEN<br/><span>DRIFT.</span></h3>
-            <p>An arcade-style science-fiction game built around movement, pressure, and the pursuit of a better run — taking an idea from concept through development and into players’ hands.</p>
-            <a class="underlined-link" href="lumen-drift.html">DISCOVER LUMEN DRIFT <span>↗</span></a>
-          </div>
+
         </div>
 
         <div class="studio-rule studio-rule-final"></div>
@@ -105,6 +99,11 @@ app.innerHTML = `
       </section>
 
       <section class="games section" id="games">
+        <div class="games-title-wrap">
+          <span class="games-title-index">02 / THE COLLECTION</span>
+          <h2 class="games-title">OUR GAMES<span>.</span></h2>
+          <p>ORIGINAL WORLDS. DISTINCT EXPERIENCES.</p>
+        </div>
         <div id="cardswap-root"></div>
       </section>
 
