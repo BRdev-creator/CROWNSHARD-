@@ -30,9 +30,9 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
       <p class="feedback-intro">Every perspective helps us move forward. Tell us what you think about CROWNSHARD, our games, or your experience with this website.</p>
       <form class="feedback-form" id="feedback-form">
         <label for="feedback-message">YOUR MESSAGE</label>
-        <textarea id="feedback-message" name="message" maxlength="3000" placeholder="Write your thoughts here..." required></textarea>
+        <textarea id="feedback-message" name="message" maxlength="8000" placeholder="Write your thoughts here..." required></textarea>
         <div class="feedback-form-bottom">
-          <span id="feedback-count">0 / 3000</span>
+          <span id="feedback-count">0 / 8000</span>
           <button type="submit">SEND FEEDBACK <span>↗</span></button>
         </div>
         <p class="feedback-note">Your email app will open with your feedback ready to send. Nothing is submitted or stored on this website.</p>
@@ -162,7 +162,7 @@ if (feedbackForm) {
   const messageField = document.querySelector('#feedback-message');
   const count = document.querySelector('#feedback-count');
   messageField.addEventListener('input', () => {
-    count.textContent = `${messageField.value.length} / 3000`;
+    count.textContent = `${messageField.value.length} / 8000`;
   });
   feedbackForm.addEventListener('submit', (event) => {
     event.preventDefault();
