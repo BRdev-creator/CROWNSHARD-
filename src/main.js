@@ -108,7 +108,17 @@ app.innerHTML = `
         <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><div id="folder-float-root" aria-label="Contact options"></div></div>
       </section>
     </main>
-    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer class="site-footer">
+      <a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a>
+      <div class="footer-credit">
+        <span class="footer-credit-label">WEBSITES &amp; DATA HANDLED BY</span>
+        <strong>BRdev Studios</strong>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 CROWNSHARD. ALL RIGHTS RESERVED.</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
+    </footer>
   </div>
   <main class="identity-page identity-view" id="identity-view" hidden>
     <button class="identity-home" id="identity-back" type="button">← BACK TO HOME</button>
