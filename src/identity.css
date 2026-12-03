@@ -344,3 +344,32 @@
     margin: 0 auto;
   }
 }
+
+
+/* Heading spacing fix: prevent stacked About headings from colliding. */
+.identity-copy .identity-copy-heading {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 30px;
+  transform: none;
+}
+.identity-copy .identity-copy-heading .identity-reveal-text {
+  display: block;
+  width: 100%;
+  line-height: 1.16;
+  overflow: visible;
+  white-space: normal;
+}
+.identity-copy .identity-copy-heading .scroll-reveal-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.identity-copy .identity-copy-heading-second {
+  margin-top: 0;
+  margin-bottom: 36px;
+}
+.identity-copy .identity-copy-heading + .identity-copy-heading {
+  margin-top: 0;
+}
