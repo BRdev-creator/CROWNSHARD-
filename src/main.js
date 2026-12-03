@@ -30,13 +30,11 @@ app.innerHTML = `
           <div id="gradient-text-root" class="hero-slogan" aria-label="Beyond the worlds you know. Beyond the feelings you can't forget."></div>
           <div id="about-button-root" class="hero-about-button"></div>
         </div>
-        <div class="hero-index"><span>01</span><i></i> THE BEGINNING</div>
         <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
 
       <section class="studio section" id="studio">
         <div id="studio-topography-root" class="studio-topography-layer" aria-hidden="true"></div>
-        <div class="section-kicker"><span>01</span> / THE STUDIO</div>
 
         <div class="studio-heading-row">
           <div class="studio-heading-main">
@@ -95,12 +93,10 @@ app.innerHTML = `
         </div>
 
         <div class="studio-rule studio-rule-final"></div>
-        <div class="studio-meta"><span>INDEPENDENT BY NATURE</span><span>BUILT WITH INTENTION</span><span>ALWAYS IN PROGRESS</span></div>
       </section>
 
       <section class="games section" id="games">
         <div class="games-title-wrap">
-          <span class="games-title-index">02 / THE COLLECTION</span>
           <h2 class="games-title">OUR GAMES<span>.</span></h2>
           <p>ORIGINAL WORLDS. DISTINCT EXPERIENCES.</p>
         </div>
@@ -109,11 +105,10 @@ app.innerHTML = `
 
       <section class="contact section" id="contact">
         <div id="contact-particles-root" aria-hidden="true"></div>
-        <div class="section-kicker">03 / MAKE CONTACT</div>
         <div class="contact-inner"><h2>THE STORY<br/>IS <span>JUST</span><br/>BEGINNING.</h2><div id="folder-float-root" aria-label="Contact options"></div></div>
       </section>
     </main>
-    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><span>© 2026 CROWNSHARD STUDIO</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer><a class="brand" href="#top"><span class="brand-mark">C</span><span>CROWN<span class="brand-light">SHARD</span></span></a><a href="#top">BACK TO TOP ↑</a></footer>
   </div>
   <main class="identity-page identity-view" id="identity-view" hidden>
     <button class="identity-home" id="identity-back" type="button">← BACK TO HOME</button>
