@@ -285,3 +285,62 @@
     height: 52px;
   }
 }
+
+
+/* Final layout correction: keep the brand lockup in its own column,
+   with enough separation that it cannot overlap the About copy. */
+.identity-layout {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  column-gap: clamp(36px, 5vw, 76px);
+}
+.identity-brand-column {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: clip;
+}
+.identity-lockup {
+  width: min(100%, 340px);
+  margin: 6vh auto 0;
+}
+.identity-symbol {
+  width: 100%;
+  height: clamp(220px, 23vw, 310px);
+  overflow: hidden;
+}
+.identity-wordmark {
+  width: 100%;
+  height: clamp(48px, 5vw, 68px);
+  overflow: hidden;
+}
+.identity-copy-column {
+  min-width: 0;
+  width: 100%;
+  max-width: 760px;
+}
+.identity-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  .identity-layout {
+    grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr);
+    column-gap: 28px;
+  }
+  .identity-lockup {
+    width: min(100%, 270px);
+    margin-top: 8vh;
+  }
+  .identity-symbol {
+    height: clamp(180px, 25vw, 240px);
+  }
+}
+@media (max-width: 640px) {
+  .identity-brand-column {
+    overflow: visible;
+  }
+  .identity-lockup {
+    width: min(78vw, 340px);
+    margin: 0 auto;
+  }
+}
