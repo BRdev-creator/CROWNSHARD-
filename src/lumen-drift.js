@@ -13,7 +13,6 @@ document.querySelector('#ld-app').innerHTML = `
     <span class="ld-nav-back-arrow">←</span>
     <span>CROWNSHARD</span>
   </a>
-  <span class="ld-nav-title">LUMEN DRIFT</span>
 </nav>
 
 <!-- S01 HERO -->
@@ -25,16 +24,11 @@ document.querySelector('#ld-app').innerHTML = `
     <div class="ld-hero-overlay"></div>
   </div>
   <div class="ld-hero-content">
-    <p class="ld-eyebrow ld-reveal">CROWNSHARD PRESENTS</p>
     <h1 class="ld-hero-title ld-reveal ld-reveal--delay-1">
       <span class="ld-title-line">LUMEN</span>
       <span class="ld-title-line ld-title-line--accent">DRIFT</span>
     </h1>
     <p class="ld-hero-tagline ld-reveal ld-reveal--delay-2">THE ROAD ENDS. THE CHALLENGE DOESN'T.</p>
-  </div>
-  <div class="ld-scroll-cue" aria-hidden="true">
-    <span class="ld-scroll-line"></span>
-    <span class="ld-scroll-label">SCROLL</span>
   </div>
 </section>
 
@@ -42,8 +36,7 @@ document.querySelector('#ld-app').innerHTML = `
 <section class="ld-section ld-about" id="ld-about">
   <div class="ld-about-inner">
     <div class="ld-about-text">
-      <p class="ld-kicker ld-sr">01 / THE GAME</p>
-      <h2 class="ld-section-title ld-sr ld-sr--delay-1">BEYOND THE<br/>LIMITS.</h2>
+        <h2 class="ld-section-title ld-sr ld-sr--delay-1">BEYOND THE<br/>LIMITS.</h2>
       <p class="ld-body ld-sr ld-sr--delay-2">A world built around speed, precision, and persistence. Every run is a test of how far you can push beyond the limits. Keep moving. Keep adapting. Keep going.</p>
     </div>
     <div class="ld-about-visual ld-sr ld-sr--delay-1">
@@ -58,7 +51,6 @@ document.querySelector('#ld-app').innerHTML = `
 <!-- S03 GALLERY -->
 <section class="ld-section ld-gallery" id="ld-gallery">
   <div class="ld-gallery-header">
-    <p class="ld-kicker ld-sr">02 / GAMEPLAY</p>
     <h2 class="ld-section-title ld-sr ld-sr--delay-1">EXPERIENCE<br/>THE DRIFT.</h2>
   </div>
   <div class="ld-slider-wrap ld-sr ld-sr--delay-2">
@@ -93,7 +85,6 @@ document.querySelector('#ld-app').innerHTML = `
 <!-- S04 THE CHALLENGE -->
 <section class="ld-section ld-challenge" id="ld-challenge">
   <div class="ld-challenge-inner">
-    <p class="ld-kicker ld-sr">03 / THE CHALLENGE</p>
     <h2 class="ld-section-title ld-sr ld-sr--delay-1">HOW FAR CAN<br/>YOU GO?</h2>
     <div class="ld-milestone ld-sr ld-sr--delay-2">
       <span class="ld-milestone-num" id="ld-counter" data-target="1000000">0</span>
@@ -105,7 +96,6 @@ document.querySelector('#ld-app').innerHTML = `
 <!-- S05 PLATFORMS -->
 <section class="ld-section ld-platforms" id="ld-platforms">
   <div class="ld-platforms-header">
-    <p class="ld-kicker ld-sr">04 / AVAILABILITY</p>
     <h2 class="ld-section-title ld-sr ld-sr--delay-1">CHOOSE YOUR<br/>PLATFORM.</h2>
   </div>
   <div class="ld-platform-cards">
@@ -147,7 +137,6 @@ document.querySelector('#ld-app').innerHTML = `
       <span class="ld-outro-mark">C</span>
       <span class="ld-outro-name">CROWN<span class="ld-outro-light">SHARD</span></span>
     </div>
-    <p class="ld-outro-copy">© 2026 CROWNSHARD STUDIO</p>
   </div>
 </section>
 
