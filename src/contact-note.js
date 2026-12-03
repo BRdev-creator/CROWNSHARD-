@@ -21,7 +21,6 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
         <span class="note-mark">C</span>
         <span>CROWN<span>SHARD</span></span>
       </a>
-      <span class="note-index">CROWNSHARD / YOUR VOICE</span>
     </header>
     <section class="note-content feedback-content">
       <p class="note-kicker">WE’RE LISTENING</p>
@@ -39,7 +38,6 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
       </form>
       <a class="note-back" href="${base}/"><span>←</span> BACK TO CROWNSHARD</a>
     </section>
-    <footer class="note-footer"><span>© 2026 CROWNSHARD STUDIO</span><span>BUILT WITH INTENTION.</span></footer>
   </main>
 ` : isPrivacy ? `
   <main class="note-page privacy-page">
@@ -48,7 +46,6 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
         <span class="note-mark">C</span>
         <span>CROWN<span>SHARD</span></span>
       </a>
-      <span class="note-index">CROWNSHARD / YOUR PRIVACY</span>
     </header>
 
     <section class="note-content privacy-content">
@@ -134,7 +131,6 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
       <a class="note-back" href="${base}/"><span>←</span> BACK TO CROWNSHARD</a>
     </section>
 
-    <footer class="note-footer"><span>© 2026 CROWNSHARD STUDIO</span><span>BUILT WITH INTENTION.</span></footer>
   </main>
 ` : `
   <main class="note-page">
@@ -143,7 +139,6 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
         <span class="note-mark">C</span>
         <span>CROWN<span>SHARD</span></span>
       </a>
-      <span class="note-index">CROWNSHARD / 03 — MAKE CONTACT</span>
     </header>
     <section class="note-content">
       <p class="note-kicker">A NEW CONVERSATION BEGINS</p>
@@ -152,7 +147,6 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
       <p class="note-message">Every meaningful connection starts somewhere.</p>
       <a class="note-back" href="${base}/"><span>←</span> BACK TO CROWNSHARD</a>
     </section>
-    <footer class="note-footer"><span>© 2026 CROWNSHARD STUDIO</span><span>BUILT WITH INTENTION.</span></footer>
   </main>
 `;
 
