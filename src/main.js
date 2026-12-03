@@ -182,7 +182,7 @@ const reveal = (content, className = '') => React.createElement(
     duration: 0.8,
     smoothing: 0,
     baseOpacity: 0.1,
-    baseRotation: 3,
+    baseRotation: 0,
     baseOffset: 0,
     enableBlur: true,
     blurStrength: 4,
