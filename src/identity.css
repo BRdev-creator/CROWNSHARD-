@@ -373,3 +373,41 @@
 .identity-copy .identity-copy-heading + .identity-copy-heading {
   margin-top: 0;
 }
+
+
+/* About page layout: place the full About copy beneath the brand logo. */
+.identity-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(36px, 5vh, 64px);
+}
+.identity-brand-column {
+  position: relative;
+  top: auto;
+  transform: none;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+.identity-lockup {
+  width: min(100%, 390px);
+  margin: 0 auto;
+}
+.identity-copy-column {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.identity-copy {
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .identity-layout {
+    gap: 30px;
+  }
+  .identity-lockup {
+    width: min(78vw, 340px);
+  }
+}
