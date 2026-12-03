@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import GradientText from './components/GradientText.jsx';
 import StarBorder from './components/StarBorder.jsx';
 import MetallicPaint from './components/MetallicPaint.jsx';
@@ -18,6 +19,7 @@ import './style.css';
 const app = document.querySelector('#app');
 
 app.innerHTML = `
+  <div id="analytics-root"></div>
   <div id="cursor-root"></div>
   <div id="menu-root"></div>
   <div class="site-shell">
@@ -463,3 +465,8 @@ createRoot(document.querySelector('#hyperspeed-root')).render(
   })
 );
 
+
+// Vercel Analytics — records page views for this Vite + React site
+createRoot(document.querySelector('#analytics-root')).render(
+  React.createElement(Analytics)
+);
