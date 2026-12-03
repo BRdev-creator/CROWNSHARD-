@@ -52,7 +52,7 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
       <p class="note-kicker">TRANSPARENCY. TRUST. RESPECT.</p>
       <h1>PRIVACY<br/>POLICY<span class="privacy-period">.</span></h1>
       <div class="note-rule"></div>
-      <p class="privacy-updated">EFFECTIVE DATE: 02 DECEMBER 2026</p>
+      <p class="privacy-updated">EFFECTIVE DATE: 03 DECEMBER 2026</p>
       <p class="privacy-intro">We believe trust should be built into every experience. This policy explains what information may be handled when you visit the CROWNSHARD website, what we use it for, and the choices available to you. It is written to reflect how this website currently works — not features we may introduce in the future.</p>
 
       <div class="privacy-sections">
@@ -124,6 +124,15 @@ document.querySelector('#contact-note-app').innerHTML = rawNote === 'feedback' ?
         <section>
           <h2>14 — CONTACT &amp; PRIVACY REQUESTS</h2>
           <p>For questions, concerns, or requests relating to this policy, contact CROWNSHARD at <a href="mailto:brdevteam25@gmail.com">brdevteam25@gmail.com</a>. Please use the subject line “Privacy Request” so your message is easy to identify. We will review your request and respond within a reasonable period, subject to applicable law.</p>
+        </section>
+
+        <section>
+          <h2>15 — COPYRIGHT &amp; INTELLECTUAL PROPERTY</h2>
+          <p>Unless a credit, licence notice, or other statement says otherwise, original website materials created for and published by CROWNSHARD — such as written copy, page layouts, original graphics, artwork, images, videos, audio, and original software code — are owned by their respective authors or rights holders and are used by CROWNSHARD as owner or with permission. Where the relevant rights are held by CROWNSHARD, those materials are protected by applicable intellectual-property laws, including the Copyright Act, 1957 of India. Copyright generally protects original expression, not ideas, names, titles, or concepts by themselves.</p>
+          <p>Unless we have given prior written permission or applicable law allows the use, you must not reproduce, republish, distribute, adapt, publicly display, sell, or commercially exploit materials protected by CROWNSHARD's or another rights holder's copyright. Nothing in this policy removes rights or exceptions available under applicable law, including permitted fair dealing. Accessing this website does not transfer ownership or grant a general licence to reuse its content.</p>
+          <p>The CROWNSHARD name, logo, and other studio identifiers are brand assets. They must not be used in a way that suggests sponsorship, affiliation, or endorsement without prior written permission. This statement does not claim that any name or logo is registered as a trademark. Product names, company names, logos, and marks belonging to third parties remain the property of their respective owners.</p>
+          <p>Some website elements may be supplied by third parties or used under open-source, stock, or other licences. Those materials remain subject to their applicable licence terms and are not claimed as exclusively owned by CROWNSHARD. Where a third-party licence grants broader rights than this section, that licence governs the relevant material.</p>
+          <p>If you believe material on this website infringes a copyright or other intellectual-property right you own or are authorised to represent, email <a href="mailto:brdevteam25@gmail.com">brdevteam25@gmail.com</a> with the subject “Copyright Concern”. Include the exact page or asset URL, identify the work you believe is affected, explain the basis of your ownership or authority, provide your contact details, and describe the use you are concerned about. Please provide accurate information and any supporting details reasonably needed for us to review the report. We may contact you for clarification and will assess the report in light of applicable law.</p>
         </section>
       </div>
 
