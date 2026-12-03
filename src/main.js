@@ -165,7 +165,7 @@ createRoot(document.querySelector('#about-button-root')).render(
     clickPulse: true,
     theme: 'dark',
     onClick: openIdentity
-  }, 'Get started')
+  }, 'ABOUT US')
 );
 const chrome = {
   color: '#e5e9ef', edgeBend: 0.9, density: 2.2, distortion: 0.08,
