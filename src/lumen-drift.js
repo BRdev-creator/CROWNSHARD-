@@ -120,8 +120,8 @@ document.querySelector('#ld-app').innerHTML = `
         </svg>
       </div>
       <h3 class="ld-platform-name">ANDROID</h3>
-      <p class="ld-platform-sub">Google Play Store</p>
-      <span class="ld-platform-soon">LINK COMING SOON</span>
+      <p class="ld-platform-sub">OFFICIAL APK DOWNLOAD</p>
+      <a class="ld-platform-soon" href="${base}/android-download.html">VIEW DOWNLOAD PAGE</a>
     </div>
   </div>
 </section>
