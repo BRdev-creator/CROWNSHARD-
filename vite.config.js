@@ -9,7 +9,8 @@ export default defineConfig({
       input: {
         main: 'index.html',
         'lumen-drift': 'lumen-drift.html',
-        'contact-note': 'contact-note.html'
+        'contact-note': 'contact-note.html',
+        'android-download': 'android-download.html'
       }
     }
   }
